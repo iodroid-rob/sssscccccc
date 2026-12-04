@@ -2,14 +2,20 @@ import React, { useState, useMemo } from 'react';
 import { 
   Database, 
   Search, 
-  CheckCircle2, 
   Plus, 
   ArrowRight, 
   ArrowLeft, 
-  CheckSquare
+  CheckSquare,
+  Download,
+  Upload
 } from 'lucide-react';
 import { QUESTION_TYPES_CONFIG } from '../data/curriculumData';
 import AddQuestionModal from './AddQuestionModal';
+import {
+  exportQuestionsToJson,
+  exportQuestionsToCsv,
+  parseImportedQuestionsJson
+} from '../utils/examExtras';
 
 export default function Step4QuestionBank({
   questionBank,
@@ -27,6 +33,21 @@ export default function Step4QuestionBank({
   const [selectedChapterFilter, setSelectedChapterFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  // Available chapters for chapter filter dropdown
+  const availableChapters = useMemo(() => {
+    const list = [];
+    books.forEach((book) => {
+      if (selectedBookIds.length === 0 || selectedBookIds.includes(book.id)) {
+        (book.chapters || []).forEach((chap) => {
+          if (selectedChapterIds.length === 0 || selectedChapterIds.includes(chap.id)) {
+            list.push(chap);
+          }
+        });
+      }
+    });
+    return list;
+  }, [books, selectedBookIds, selectedChapterIds]);
 
   // Filter available questions based on books, selected chapters, and active filters
   const filteredQuestions = useMemo(() => {
@@ -119,11 +140,11 @@ export default function Step4QuestionBank({
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm border border-slate-200">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Step 4: Select Questions from Question Bank</h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Step 4: Select Questions from Question Bank</h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Browse syllabus-verified questions. Hand-pick your choices or auto-select to match your blueprint counts.
             </p>
           </div>
@@ -132,7 +153,7 @@ export default function Step4QuestionBank({
             <button
               type="button"
               onClick={handleAutoPickFromBank}
-              className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition"
+              className="flex-1 sm:flex-initial px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 transition"
             >
               <CheckSquare className="w-3.5 h-3.5" />
               <span>Auto-Pick by Blueprint</span>
@@ -140,8 +161,54 @@ export default function Step4QuestionBank({
 
             <button
               type="button"
+              onClick={() => exportQuestionsToJson(filteredQuestions, 'ExamCraft_Question_Bank.json')}
+              className="px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition"
+              title="Export visible questions as JSON"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>JSON</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => exportQuestionsToCsv(filteredQuestions, 'ExamCraft_Question_Bank.csv')}
+              className="px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition"
+              title="Export visible questions as CSV"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>CSV</span>
+            </button>
+
+            <label className="cursor-pointer px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+              <Upload className="w-3.5 h-3.5" />
+              <span>Import JSON</span>
+              <input
+                type="file"
+                accept=".json,application/json"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    try {
+                      const imported = parseImportedQuestionsJson(String(reader.result || ''));
+                      setQuestionBank((prev) => [...imported, ...prev]);
+                      setSelectedQuestionIds((prev) => [...imported.map((q) => q.id), ...prev]);
+                    } catch (err) {
+                      alert(err.message || 'Invalid JSON file');
+                    }
+                  };
+                  reader.readAsText(file);
+                  e.target.value = '';
+                }}
+              />
+            </label>
+
+            <button
+              type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition"
+              className="flex-1 sm:flex-initial px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 transition"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Custom Question</span>
@@ -193,8 +260,8 @@ export default function Step4QuestionBank({
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="mt-6 flex flex-col md:flex-row gap-3 items-center justify-between">
-          <div className="flex items-center gap-1 overflow-x-auto w-full md:w-auto pb-1 scrollbar-none">
+        <div className="mt-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div className="flex items-center gap-1 overflow-x-auto touch-scroll w-full md:w-auto pb-1 scrollbar-none">
             <button
               type="button"
               onClick={() => setActiveTypeTab('all')}
@@ -225,15 +292,33 @@ export default function Step4QuestionBank({
             })}
           </div>
 
-          <div className="relative w-full md:w-64 flex-shrink-0">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search question bank..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-1 focus:ring-indigo-500 outline-none"
-            />
+          <div className="flex flex-col sm:flex-row items-center gap-2 w-full md:w-auto">
+            {availableChapters.length > 0 && (
+              <select
+                value={selectedChapterFilter}
+                onChange={(e) => setSelectedChapterFilter(e.target.value)}
+                className="w-full sm:w-48 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 bg-white focus:ring-1 focus:ring-indigo-500 outline-none truncate"
+                title="Filter by Chapter"
+              >
+                <option value="all">All Selected Chapters</option>
+                {availableChapters.map((chap) => (
+                  <option key={chap.id} value={chap.id}>
+                    {chap.title}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            <div className="relative w-full sm:w-56 flex-shrink-0">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search question bank..."
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:bg-white focus:ring-1 focus:ring-indigo-500 outline-none"
+              />
+            </div>
           </div>
         </div>
 
@@ -286,6 +371,25 @@ export default function Step4QuestionBank({
                     {q.text}
                   </p>
 
+                  {q.bloomLevel && (
+                    <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 rounded border border-indigo-200">
+                      Bloom: {q.bloomLevel}
+                    </span>
+                  )}
+
+                  {q.imageUrl && (
+                    <div className="mt-2">
+                      <img src={q.imageUrl} alt="Question diagram" className="max-h-32 rounded-lg border border-slate-200 object-contain" />
+                    </div>
+                  )}
+
+                  {q.type === 'assertion_reason' && (
+                    <div className="mt-2 pl-4 text-xs space-y-1 text-slate-700">
+                      {q.assertion && <p><strong>Assertion (A):</strong> {q.assertion}</p>}
+                      {q.reason && <p><strong>Reason (R):</strong> {q.reason}</p>}
+                    </div>
+                  )}
+
                   {q.type === 'mcq' && q.options && (
                     <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-4 text-xs text-slate-600">
                       {q.options.map((opt, i) => (
@@ -308,6 +412,29 @@ export default function Step4QuestionBank({
                     </div>
                   )}
 
+                  {q.type === 'case_study' && (
+                    <div className="mt-2 pl-4 space-y-2 text-xs">
+                      {q.passage && (
+                        <div className="p-2.5 bg-slate-50 border-l-3 border-indigo-400 rounded-r text-slate-700 leading-relaxed">
+                          {q.passage}
+                        </div>
+                      )}
+                      {Array.isArray(q.subQuestions) && q.subQuestions.length > 0 && (
+                        <div className="space-y-1 text-slate-700">
+                          {q.subQuestions.map((sub, idx) => (
+                            <div key={idx} className="flex justify-between gap-2">
+                              <span>
+                                <strong className="mr-1">{sub.label || `(${String.fromCharCode(105 + idx)})`}</strong>
+                                {sub.text}
+                              </span>
+                              <span className="text-slate-500 font-semibold flex-shrink-0">[{sub.marks}M]</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {q.answer && (
                     <div className="mt-2.5 text-xs text-slate-500 flex items-center gap-1.5 bg-slate-50 px-2.5 py-1 rounded">
                       <span className="font-semibold text-slate-700">Answer:</span>
@@ -321,11 +448,11 @@ export default function Step4QuestionBank({
         </div>
 
         {/* Footer Navigation */}
-        <div className="mt-8 pt-6 border-t border-slate-200 flex justify-between items-center">
+        <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-semibold text-sm transition flex items-center gap-2"
+            className="w-full sm:w-auto justify-center px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-semibold text-sm transition flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Question Types</span>
@@ -335,7 +462,7 @@ export default function Step4QuestionBank({
             type="button"
             disabled={selectedQuestionIds.length === 0}
             onClick={onNext}
-            className={`px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md transition flex items-center gap-2 ${
+            className={`w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md transition flex items-center gap-2 ${
               selectedQuestionIds.length === 0
                 ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
                 : 'bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-lg'

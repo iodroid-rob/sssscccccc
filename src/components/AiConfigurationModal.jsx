@@ -4,9 +4,7 @@ import {
   CheckCircle2, 
   AlertCircle, 
   X, 
-  ExternalLink, 
   Loader2, 
-  Sparkles, 
   Trash2, 
   Zap, 
   Cpu,
@@ -35,7 +33,7 @@ export default function AiConfigurationModal({ isOpen, onClose, onKeyUpdated }) 
   const [apiKey, setApiKey] = useState('');
   const [testing, setTesting] = useState(false);
   const [testStatus, setTestStatus] = useState(null);
-  const [serverActive, setServerActive] = useState(true);
+  const [_serverActive, setServerActive] = useState(true);
   const [showAdvancedByok, setShowAdvancedByok] = useState(false);
 
   useEffect(() => {
@@ -99,29 +97,29 @@ export default function AiConfigurationModal({ isOpen, onClose, onKeyUpdated }) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 animate-in fade-in duration-150">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-lg bg-white/10 text-amber-400">
               <Cpu className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base">AI Engine & Model Selection</h3>
-              <p className="text-xs text-indigo-200 font-medium">Select LLM Engine with Auto-Fallbacks</p>
+              <h3 className="font-bold text-sm sm:text-base">AI Engine & Model Selection</h3>
+              <p className="text-[11px] sm:text-xs text-indigo-200 font-medium">Select LLM Engine with Auto-Fallbacks</p>
             </div>
           </div>
           <button 
             type="button"
             onClick={onClose} 
-            className="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition"
+            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto touch-scroll flex-1">
           {/* Cloud Active Status Banner */}
           <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-950">
             <div className="flex items-center gap-2">
@@ -301,29 +299,29 @@ export default function AiConfigurationModal({ isOpen, onClose, onKeyUpdated }) 
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 flex-shrink-0">
           <button
             type="button"
             disabled={testing}
             onClick={handleTest}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl shadow-2xs transition flex items-center gap-1.5 disabled:opacity-50"
+            className="w-full sm:w-auto px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl shadow-2xs transition flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
             {testing ? <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600" /> : <Zap className="w-3.5 h-3.5 text-amber-500" />}
             <span>Test Connection</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800"
+              className="flex-1 sm:flex-initial px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 text-center"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition text-center"
             >
               Save Model Selection
             </button>

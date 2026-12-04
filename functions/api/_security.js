@@ -1,3 +1,4 @@
+/* eslint-disable no-control-regex */
 /**
  * Cloudflare Pages Functions Security & Licensing Module for ExamCraft
  */

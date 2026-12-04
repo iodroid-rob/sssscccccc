@@ -3,12 +3,9 @@ import {
   CheckCircle2, 
   Plus, 
   Minus, 
-  HelpCircle, 
-  Calculator, 
   ArrowRight, 
   ArrowLeft,
-  AlertCircle,
-  Sparkles
+  AlertCircle
 } from 'lucide-react';
 import { QUESTION_TYPES_CONFIG } from '../data/curriculumData';
 
@@ -22,11 +19,13 @@ export default function Step3QuestionTypes({
   const typeDescriptions = {
     fillups: 'Single word or phrase missing blanks for factual recall.',
     mcq: '4 options (A, B, C, D) with single or multi-correct selection.',
+    assertion_reason: 'Competency-based Assertion (A) & Reason (R) evaluation.',
     true_false: 'Binary evaluation statements testing fundamental concepts.',
     matching: 'Column A & Column B pairwise concept or definition association.',
     vsa: '1 to 2 sentence answers testing direct definitions and formula.',
     sa: '3 to 5 sentence conceptual reasoning or numerical calculations.',
-    la: 'In-depth derivations, proofs, essays or multi-part complex questions.'
+    la: 'In-depth derivations, proofs, essays or multi-part complex questions.',
+    case_study: 'Real-world passage or data scenario followed by structured sub-questions.'
   };
 
   const handleToggleType = (typeId) => {
@@ -108,28 +107,28 @@ export default function Step3QuestionTypes({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm border border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Step 3: Question Types & Marks Blueprint</h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Step 3: Question Types & Marks Blueprint</h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Select which types of questions to include and assign question counts and marks per question.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-semibold text-slate-500">Quick Presets:</span>
             <button
               type="button"
               onClick={() => applyPreset('cbse_standard')}
-              className="px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg border border-indigo-200"
+              className="px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition"
             >
               80 Marks Full Exam
             </button>
             <button
               type="button"
               onClick={() => applyPreset('unit_test_25')}
-              className="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg border border-slate-200"
+              className="px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg border border-slate-200 transition"
             >
               25 Marks Unit Test
             </button>
@@ -137,23 +136,23 @@ export default function Step3QuestionTypes({
         </div>
 
         {/* Blueprint Summary Tally */}
-        <div className="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
+        <div className="mt-6 p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6">
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Questions</p>
-              <p className="text-2xl font-bold">{totalQuestions}</p>
+              <p className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Questions</p>
+              <p className="text-xl sm:text-2xl font-bold">{totalQuestions}</p>
             </div>
             <div className="h-8 w-px bg-slate-700"></div>
             <div>
-              <p className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Allocated Marks</p>
+              <p className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Allocated Marks</p>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-bold text-indigo-400">{calculatedTotalMarks}</span>
-                <span className="text-sm text-slate-400">/ {maxMarks} Max Marks</span>
+                <span className="text-xl sm:text-2xl font-bold text-indigo-400">{calculatedTotalMarks}</span>
+                <span className="text-xs sm:text-sm text-slate-400">/ {maxMarks} Max Marks</span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 self-end sm:self-center">
             {marksDiff === 0 ? (
               <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-3 py-1.5 rounded-lg">
                 <CheckCircle2 className="w-4 h-4" />
@@ -183,13 +182,13 @@ export default function Step3QuestionTypes({
             return (
               <div
                 key={cfg.id}
-                className={`p-4 rounded-xl border-2 transition-all ${
+                className={`p-3.5 sm:p-4 rounded-xl border-2 transition-all ${
                   isEnabled
                     ? 'border-indigo-600 bg-indigo-50/30 shadow-2xs'
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                   {/* Left: Checkbox & Name */}
                   <div className="flex items-start gap-3">
                     <input
@@ -210,7 +209,7 @@ export default function Step3QuestionTypes({
                   </div>
 
                   {/* Right: Count and Marks Controls */}
-                  <div className="flex items-center gap-5 self-end sm:self-center">
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60">
                     {/* Number of Questions */}
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold text-slate-600 uppercase">Qty:</span>
@@ -249,7 +248,7 @@ export default function Step3QuestionTypes({
                     </div>
 
                     {/* Section Total Marks */}
-                    <div className="w-20 text-right">
+                    <div className="text-right">
                       <span className="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md">
                         {subtotal} M
                       </span>
@@ -262,11 +261,11 @@ export default function Step3QuestionTypes({
         </div>
 
         {/* Footer Navigation */}
-        <div className="mt-8 pt-6 border-t border-slate-200 flex justify-between items-center">
+        <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-semibold text-sm transition flex items-center gap-2"
+            className="w-full sm:w-auto justify-center px-5 py-2.5 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl font-semibold text-sm transition flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Books & Chapters</span>
@@ -276,13 +275,13 @@ export default function Step3QuestionTypes({
             type="button"
             disabled={totalQuestions === 0}
             onClick={onNext}
-            className={`px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md transition flex items-center gap-2 ${
+            className={`w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl font-semibold text-sm shadow-md transition flex items-center gap-2 ${
               totalQuestions === 0
                 ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
                 : 'bg-indigo-600 hover:bg-indigo-700 text-white hover:shadow-lg'
             }`}
           >
-            <span>Proceed to Question Bank Selection</span>
+            <span>Proceed to Question Bank</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

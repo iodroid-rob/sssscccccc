@@ -1,3 +1,4 @@
+/* eslint-disable no-control-regex */
 /**
  * Enterprise Security & Threat Protection Module for ExamCraft
  * Defends against:

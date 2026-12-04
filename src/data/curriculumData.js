@@ -38,11 +38,15 @@ export const INITIAL_BOOKS = [
       { id: 'ch-phy12-3', title: 'Chapter 3: Current Electricity' },
       { id: 'ch-phy12-4', title: 'Chapter 4: Moving Charges and Magnetism' },
       { id: 'ch-phy12-5', title: 'Chapter 5: Magnetism and Matter' },
-      { id: 'ch-phy12-6', title: 'Chapter 6: Electromagnetic Induction & AC' },
-      { id: 'ch-phy12-7', title: 'Chapter 7: Ray Optics and Optical Instruments' },
-      { id: 'ch-phy12-8', title: 'Chapter 8: Wave Optics' },
-      { id: 'ch-phy12-9', title: 'Chapter 9: Dual Nature of Radiation & Atoms' },
-      { id: 'ch-phy12-10', title: 'Chapter 10: Semiconductor Electronics' }
+      { id: 'ch-phy12-6', title: 'Chapter 6: Electromagnetic Induction' },
+      { id: 'ch-phy12-11', title: 'Chapter 7: Alternating Current' },
+      { id: 'ch-phy12-12', title: 'Chapter 8: Electromagnetic Waves' },
+      { id: 'ch-phy12-7', title: 'Chapter 9: Ray Optics and Optical Instruments' },
+      { id: 'ch-phy12-8', title: 'Chapter 10: Wave Optics' },
+      { id: 'ch-phy12-9', title: 'Chapter 11: Dual Nature of Radiation and Matter' },
+      { id: 'ch-phy12-13', title: 'Chapter 12: Atoms' },
+      { id: 'ch-phy12-14', title: 'Chapter 13: Nuclei' },
+      { id: 'ch-phy12-10', title: 'Chapter 14: Semiconductor Electronics: Materials, Devices & Simple Circuits' }
     ]
   },
   {
@@ -54,13 +58,13 @@ export const INITIAL_BOOKS = [
       { id: 'ch-chem12-1', title: 'Chapter 1: Solutions & Colligative Properties' },
       { id: 'ch-chem12-2', title: 'Chapter 2: Electrochemistry & Nernst Equation' },
       { id: 'ch-chem12-3', title: 'Chapter 3: Chemical Kinetics & Rate Laws' },
-      { id: 'ch-chem12-4', title: 'Chapter 4: d and f Block Elements' },
+      { id: 'ch-chem12-4', title: 'Chapter 4: The d- and f-Block Elements' },
       { id: 'ch-chem12-5', title: 'Chapter 5: Coordination Compounds & Isomerism' },
       { id: 'ch-chem12-6', title: 'Chapter 6: Haloalkanes and Haloarenes' },
       { id: 'ch-chem12-7', title: 'Chapter 7: Alcohols, Phenols and Ethers' },
       { id: 'ch-chem12-8', title: 'Chapter 8: Aldehydes, Ketones and Carboxylic Acids' },
-      { id: 'ch-chem12-9', title: 'Chapter 9: Amines & Organic Compounds containing Nitrogen' },
-      { id: 'ch-chem12-10', title: 'Chapter 10: Biomolecules (Carbohydrates, Proteins, Nucleic Acids)' }
+      { id: 'ch-chem12-9', title: 'Chapter 9: Amines & Diazonium Salts' },
+      { id: 'ch-chem12-10', title: 'Chapter 10: Biomolecules (Carbohydrates, Proteins, Vitamins & Nucleic Acids)' }
     ]
   },
   {
@@ -71,30 +75,38 @@ export const INITIAL_BOOKS = [
     chapters: [
       { id: 'ch-math12-1', title: 'Chapter 1: Relations and Functions' },
       { id: 'ch-math12-2', title: 'Chapter 2: Inverse Trigonometric Functions' },
-      { id: 'ch-math12-3', title: 'Chapter 3: Matrices and Determinants' },
-      { id: 'ch-math12-4', title: 'Chapter 4: Continuity and Differentiability' },
-      { id: 'ch-math12-5', title: 'Chapter 5: Applications of Derivatives (AOD)' },
-      { id: 'ch-math12-6', title: 'Chapter 6: Integrals (Definite & Indefinite)' },
-      { id: 'ch-math12-7', title: 'Chapter 7: Differential Equations' },
-      { id: 'ch-math12-8', title: 'Chapter 8: Vector Algebra & 3-Dimensional Geometry' },
-      { id: 'ch-math12-9', title: 'Chapter 9: Linear Programming Problem (LPP)' },
-      { id: 'ch-math12-10', title: 'Chapter 10: Probability & Bayes Theorem' }
+      { id: 'ch-math12-3', title: 'Chapter 3: Matrices' },
+      { id: 'ch-math12-11', title: 'Chapter 4: Determinants' },
+      { id: 'ch-math12-4', title: 'Chapter 5: Continuity and Differentiability' },
+      { id: 'ch-math12-5', title: 'Chapter 6: Application of Derivatives (AOD)' },
+      { id: 'ch-math12-6', title: 'Chapter 7: Integrals (Indefinite & Definite)' },
+      { id: 'ch-math12-12', title: 'Chapter 8: Application of Integrals' },
+      { id: 'ch-math12-7', title: 'Chapter 9: Differential Equations' },
+      { id: 'ch-math12-8', title: 'Chapter 10: Vector Algebra' },
+      { id: 'ch-math12-13', title: 'Chapter 11: Three Dimensional Geometry' },
+      { id: 'ch-math12-9', title: 'Chapter 12: Linear Programming' },
+      { id: 'ch-math12-10', title: 'Chapter 13: Probability & Bayes Theorem' }
     ]
   },
   {
     id: 'book-bio-12',
-    title: 'NCERT Biology Core',
+    title: 'NCERT Biology Class 12',
     subject: 'Biology',
     classLevel: 'Class 12',
     chapters: [
       { id: 'ch-bio12-1', title: 'Chapter 1: Sexual Reproduction in Flowering Plants' },
-      { id: 'ch-bio12-2', title: 'Chapter 2: Human Reproduction & Reproductive Health' },
-      { id: 'ch-bio12-3', title: 'Chapter 3: Principles of Inheritance and Variation' },
-      { id: 'ch-bio12-4', title: 'Chapter 4: Molecular Basis of Inheritance' },
-      { id: 'ch-bio12-5', title: 'Chapter 5: Human Health and Disease' },
-      { id: 'ch-bio12-6', title: 'Chapter 6: Biotechnology: Principles and Processes' },
-      { id: 'ch-bio12-7', title: 'Chapter 7: Organisms and Populations' },
-      { id: 'ch-bio12-8', title: 'Chapter 8: Ecosystem and Biodiversity Conservation' }
+      { id: 'ch-bio12-2', title: 'Chapter 2: Human Reproduction' },
+      { id: 'ch-bio12-9', title: 'Chapter 3: Reproductive Health' },
+      { id: 'ch-bio12-3', title: 'Chapter 4: Principles of Inheritance and Variation' },
+      { id: 'ch-bio12-4', title: 'Chapter 5: Molecular Basis of Inheritance' },
+      { id: 'ch-bio12-10', title: 'Chapter 6: Evolution' },
+      { id: 'ch-bio12-5', title: 'Chapter 7: Human Health and Disease' },
+      { id: 'ch-bio12-11', title: 'Chapter 8: Microbes in Human Welfare' },
+      { id: 'ch-bio12-6', title: 'Chapter 9: Biotechnology: Principles and Processes' },
+      { id: 'ch-bio12-12', title: 'Chapter 10: Biotechnology and its Applications' },
+      { id: 'ch-bio12-7', title: 'Chapter 11: Organisms and Populations' },
+      { id: 'ch-bio12-8', title: 'Chapter 12: Ecosystem' },
+      { id: 'ch-bio12-13', title: 'Chapter 13: Biodiversity and Conservation' }
     ]
   },
   {
@@ -103,12 +115,18 @@ export const INITIAL_BOOKS = [
     subject: 'Computer Science',
     classLevel: 'Class 12',
     chapters: [
-      { id: 'ch-cs12-1', title: 'Chapter 1: Computational Thinking and Python Revision' },
-      { id: 'ch-cs12-2', title: 'Chapter 2: Functions, Exception Handling & File Handling (Text/CSV/Binary)' },
-      { id: 'ch-cs12-3', title: 'Chapter 3: Data Structures (Linear Stacks using Lists)' },
-      { id: 'ch-cs12-4', title: 'Chapter 4: Computer Networks, Protocols & Web Services' },
-      { id: 'ch-cs12-5', title: 'Chapter 5: Database Concepts & Structured Query Language (SQL)' },
-      { id: 'ch-cs12-6', title: 'Chapter 6: Python-SQL Database Connectivity' }
+      { id: 'ch-cs12-1', title: 'Chapter 1: Python Revision Tour I & II' },
+      { id: 'ch-cs12-2', title: 'Chapter 2: Working with Functions' },
+      { id: 'ch-cs12-7', title: 'Chapter 3: Exception Handling in Python' },
+      { id: 'ch-cs12-8', title: 'Chapter 4: File Handling: Text Files' },
+      { id: 'ch-cs12-9', title: 'Chapter 5: File Handling: Binary & CSV Files' },
+      { id: 'ch-cs12-3', title: 'Chapter 6: Data Structures: Stack Using Lists' },
+      { id: 'ch-cs12-4', title: 'Chapter 7: Computer Networks: Evolution, Media & Topologies' },
+      { id: 'ch-cs12-10', title: 'Chapter 8: Network Protocols & Web Services' },
+      { id: 'ch-cs12-5', title: 'Chapter 9: Database Concepts & Relational Data Model' },
+      { id: 'ch-cs12-11', title: 'Chapter 10: Structured Query Language (SQL) Commands' },
+      { id: 'ch-cs12-12', title: 'Chapter 11: Grouping Records, Joins & Aggregate Functions in SQL' },
+      { id: 'ch-cs12-6', title: 'Chapter 12: Interface Python with MySQL Database' }
     ]
   },
   {
@@ -117,27 +135,59 @@ export const INITIAL_BOOKS = [
     subject: 'English',
     classLevel: 'Class 12',
     chapters: [
-      { id: 'ch-eng12-1', title: 'Chapter 1: The Last Lesson (Prose)' },
-      { id: 'ch-eng12-2', title: 'Chapter 2: Lost Spring & Deep Water' },
-      { id: 'ch-eng12-3', title: 'Chapter 3: The Rattrap & Indigo' },
-      { id: 'ch-eng12-4', title: 'Chapter 4: My Mother at Sixty-Six & Keeping Quiet (Poetry)' },
-      { id: 'ch-eng12-5', title: 'Chapter 5: A Thing of Beauty & Aunt Jennifer’s Tigers' },
-      { id: 'ch-eng12-6', title: 'Chapter 6: The Third Level & The Tiger King (Vistas)' },
-      { id: 'ch-eng12-7', title: 'Chapter 7: Advanced Writing Skills: Notice, Letter & Article' }
+      { id: 'ch-eng12-1', title: 'Chapter 1: The Last Lesson (Flamingo Prose)' },
+      { id: 'ch-eng12-2', title: 'Chapter 2: Lost Spring: Stories of Stolen Childhood' },
+      { id: 'ch-eng12-8', title: 'Chapter 3: Deep Water' },
+      { id: 'ch-eng12-3', title: 'Chapter 4: The Rattrap' },
+      { id: 'ch-eng12-9', title: 'Chapter 5: Indigo' },
+      { id: 'ch-eng12-10', title: 'Chapter 6: Poets and Pancakes & The Interview' },
+      { id: 'ch-eng12-11', title: 'Chapter 7: Going Places' },
+      { id: 'ch-eng12-4', title: 'Chapter 8: My Mother at Sixty-Six & Keeping Quiet (Poetry)' },
+      { id: 'ch-eng12-5', title: 'Chapter 9: A Thing of Beauty, A Roadside Stand & Aunt Jennifer’s Tigers' },
+      { id: 'ch-eng12-6', title: 'Chapter 10: The Third Level & The Tiger King (Vistas)' },
+      { id: 'ch-eng12-12', title: 'Chapter 11: Journey to the End of the Earth & The Enemy' },
+      { id: 'ch-eng12-13', title: 'Chapter 12: On the Face of It & Memories of Childhood' },
+      { id: 'ch-eng12-14', title: 'Chapter 13: Reading Comprehension (Unseen Passages & Case-Based)' },
+      { id: 'ch-eng12-7', title: 'Chapter 14: Creative Writing: Notice, Invitations, Letters, Article & Report' }
     ]
   },
   {
     id: 'book-comm-12',
-    title: 'Accountancy, Business Studies & Macroeconomics',
-    subject: 'Commerce & Economics',
+    title: 'Accountancy & Business Studies Class 12',
+    subject: 'Commerce',
     classLevel: 'Class 12',
     chapters: [
-      { id: 'ch-comm12-1', title: 'Chapter 1: Accounting for Partnership Firms' },
-      { id: 'ch-comm12-2', title: 'Chapter 2: Accounting for Share Capital & Debentures' },
-      { id: 'ch-comm12-3', title: 'Chapter 3: Principles and Functions of Management' },
-      { id: 'ch-comm12-4', title: 'Chapter 4: Financial Management & Marketing Management' },
-      { id: 'ch-comm12-5', title: 'Chapter 5: National Income and Related Aggregates' },
-      { id: 'ch-comm12-6', title: 'Chapter 6: Money and Banking & Government Budget' }
+      { id: 'ch-comm12-1', title: 'Chapter 1: Accounting for Partnership: Basic Concepts' },
+      { id: 'ch-comm12-7', title: 'Chapter 2: Reconstitution of a Partnership Firm: Admission of a Partner' },
+      { id: 'ch-comm12-8', title: 'Chapter 3: Retirement, Death & Dissolution of a Partnership Firm' },
+      { id: 'ch-comm12-2', title: 'Chapter 4: Accounting for Share Capital' },
+      { id: 'ch-comm12-9', title: 'Chapter 5: Issue and Redemption of Debentures' },
+      { id: 'ch-comm12-10', title: 'Chapter 6: Financial Statements & Ratio Analysis' },
+      { id: 'ch-comm12-11', title: 'Chapter 7: Cash Flow Statement' },
+      { id: 'ch-comm12-3', title: 'Chapter 8: Nature and Significance of Management & Principles' },
+      { id: 'ch-comm12-12', title: 'Chapter 9: Business Environment & Planning' },
+      { id: 'ch-comm12-13', title: 'Chapter 10: Organising, Staffing, Directing & Controlling' },
+      { id: 'ch-comm12-4', title: 'Chapter 11: Financial Management & Financial Markets' },
+      { id: 'ch-comm12-14', title: 'Chapter 12: Marketing Management & Consumer Protection' }
+    ]
+  },
+  {
+    id: 'book-econ-12',
+    title: 'Macroeconomics & Indian Economic Development',
+    subject: 'Economics',
+    classLevel: 'Class 12',
+    chapters: [
+      { id: 'ch-econ12-1', title: 'Chapter 1: National Income and Related Aggregates' },
+      { id: 'ch-econ12-2', title: 'Chapter 2: Money and Banking' },
+      { id: 'ch-econ12-3', title: 'Chapter 3: Determination of Income and Employment' },
+      { id: 'ch-econ12-4', title: 'Chapter 4: Government Budget and the Economy' },
+      { id: 'ch-econ12-5', title: 'Chapter 5: Balance of Payments & Foreign Exchange Rate' },
+      { id: 'ch-econ12-6', title: 'Chapter 6: Indian Economy on the Eve of Independence' },
+      { id: 'ch-econ12-7', title: 'Chapter 7: Indian Economy (1950–1990) & Economic Reforms Since 1991' },
+      { id: 'ch-econ12-8', title: 'Chapter 8: Human Capital Formation & Rural Development' },
+      { id: 'ch-econ12-9', title: 'Chapter 9: Employment: Growth, Informalisation and Other Issues' },
+      { id: 'ch-econ12-10', title: 'Chapter 10: Environment and Sustainable Development' },
+      { id: 'ch-econ12-11', title: 'Chapter 11: Comparative Development Experiences of India and Its Neighbours' }
     ]
   },
 
@@ -146,35 +196,41 @@ export const INITIAL_BOOKS = [
   // ==========================================
   {
     id: 'book-phy-11',
-    title: 'NCERT Physics Class 11',
+    title: 'NCERT Physics Class 11 (Part I & II)',
     subject: 'Physics',
     classLevel: 'Class 11',
     chapters: [
       { id: 'ch-phy11-1', title: 'Chapter 1: Units and Measurements' },
-      { id: 'ch-phy11-2', title: 'Chapter 2: Motion in a Straight Line & Plane' },
-      { id: 'ch-phy11-3', title: 'Chapter 3: Laws of Motion & Friction' },
-      { id: 'ch-phy11-4', title: 'Chapter 4: Work, Energy and Power' },
-      { id: 'ch-phy11-5', title: 'Chapter 5: System of Particles and Rotational Motion' },
-      { id: 'ch-phy11-6', title: 'Chapter 6: Gravitation' },
-      { id: 'ch-phy11-7', title: 'Chapter 7: Mechanical Properties of Solids and Fluids' },
-      { id: 'ch-phy11-8', title: 'Chapter 8: Thermodynamics & Kinetic Theory' },
-      { id: 'ch-phy11-9', title: 'Chapter 9: Oscillations and Waves' }
+      { id: 'ch-phy11-2', title: 'Chapter 2: Motion in a Straight Line' },
+      { id: 'ch-phy11-10', title: 'Chapter 3: Motion in a Plane' },
+      { id: 'ch-phy11-3', title: 'Chapter 4: Laws of Motion' },
+      { id: 'ch-phy11-4', title: 'Chapter 5: Work, Energy and Power' },
+      { id: 'ch-phy11-5', title: 'Chapter 6: System of Particles and Rotational Motion' },
+      { id: 'ch-phy11-6', title: 'Chapter 7: Gravitation' },
+      { id: 'ch-phy11-7', title: 'Chapter 8: Mechanical Properties of Solids' },
+      { id: 'ch-phy11-11', title: 'Chapter 9: Mechanical Properties of Fluids' },
+      { id: 'ch-phy11-12', title: 'Chapter 10: Thermal Properties of Matter' },
+      { id: 'ch-phy11-8', title: 'Chapter 11: Thermodynamics' },
+      { id: 'ch-phy11-13', title: 'Chapter 12: Kinetic Theory' },
+      { id: 'ch-phy11-9', title: 'Chapter 13: Oscillations' },
+      { id: 'ch-phy11-14', title: 'Chapter 14: Waves' }
     ]
   },
   {
     id: 'book-chem-11',
-    title: 'NCERT Chemistry Class 11',
+    title: 'NCERT Chemistry Class 11 (Part I & II)',
     subject: 'Chemistry',
     classLevel: 'Class 11',
     chapters: [
       { id: 'ch-chem11-1', title: 'Chapter 1: Some Basic Concepts of Chemistry' },
-      { id: 'ch-chem11-2', title: 'Chapter 2: Structure of Atom & Quantum Model' },
-      { id: 'ch-chem11-3', title: 'Chapter 3: Classification of Elements & Periodicity' },
+      { id: 'ch-chem11-2', title: 'Chapter 2: Structure of Atom' },
+      { id: 'ch-chem11-3', title: 'Chapter 3: Classification of Elements and Periodicity in Properties' },
       { id: 'ch-chem11-4', title: 'Chapter 4: Chemical Bonding and Molecular Structure' },
       { id: 'ch-chem11-5', title: 'Chapter 5: Chemical Thermodynamics' },
-      { id: 'ch-chem11-6', title: 'Chapter 6: Equilibrium (Ionic & Chemical)' },
+      { id: 'ch-chem11-6', title: 'Chapter 6: Equilibrium (Physical, Chemical & Ionic)' },
       { id: 'ch-chem11-7', title: 'Chapter 7: Redox Reactions' },
-      { id: 'ch-chem11-8', title: 'Chapter 8: Organic Chemistry: Basic Principles & Hydrocarbons' }
+      { id: 'ch-chem11-8', title: 'Chapter 8: Organic Chemistry: Some Basic Principles and Techniques' },
+      { id: 'ch-chem11-9', title: 'Chapter 9: Hydrocarbons (Alkanes, Alkenes, Alkynes & Aromatic)' }
     ]
   },
   {
@@ -183,15 +239,66 @@ export const INITIAL_BOOKS = [
     subject: 'Mathematics',
     classLevel: 'Class 11',
     chapters: [
-      { id: 'ch-math11-1', title: 'Chapter 1: Sets, Relations and Functions' },
-      { id: 'ch-math11-2', title: 'Chapter 2: Trigonometric Functions' },
-      { id: 'ch-math11-3', title: 'Chapter 3: Complex Numbers and Quadratic Equations' },
-      { id: 'ch-math11-4', title: 'Chapter 4: Linear Inequalities' },
-      { id: 'ch-math11-5', title: 'Chapter 5: Permutations and Combinations & Binomial Theorem' },
-      { id: 'ch-math11-6', title: 'Chapter 6: Sequences and Series (AP & GP)' },
-      { id: 'ch-math11-7', title: 'Chapter 7: Straight Lines & Conic Sections' },
-      { id: 'ch-math11-8', title: 'Chapter 8: Limits and Derivatives' },
-      { id: 'ch-math11-9', title: 'Chapter 9: Statistics and Probability' }
+      { id: 'ch-math11-1', title: 'Chapter 1: Sets' },
+      { id: 'ch-math11-10', title: 'Chapter 2: Relations and Functions' },
+      { id: 'ch-math11-2', title: 'Chapter 3: Trigonometric Functions' },
+      { id: 'ch-math11-3', title: 'Chapter 4: Complex Numbers and Quadratic Equations' },
+      { id: 'ch-math11-4', title: 'Chapter 5: Linear Inequalities' },
+      { id: 'ch-math11-5', title: 'Chapter 6: Permutations and Combinations' },
+      { id: 'ch-math11-11', title: 'Chapter 7: Binomial Theorem' },
+      { id: 'ch-math11-6', title: 'Chapter 8: Sequences and Series' },
+      { id: 'ch-math11-7', title: 'Chapter 9: Straight Lines' },
+      { id: 'ch-math11-12', title: 'Chapter 10: Conic Sections' },
+      { id: 'ch-math11-13', title: 'Chapter 11: Introduction to Three Dimensional Geometry' },
+      { id: 'ch-math11-8', title: 'Chapter 12: Limits and Derivatives' },
+      { id: 'ch-math11-9', title: 'Chapter 13: Statistics' },
+      { id: 'ch-math11-14', title: 'Chapter 14: Probability' }
+    ]
+  },
+  {
+    id: 'book-bio-11',
+    title: 'NCERT Biology Class 11',
+    subject: 'Biology',
+    classLevel: 'Class 11',
+    chapters: [
+      { id: 'ch-bio11-1', title: 'Chapter 1: The Living World' },
+      { id: 'ch-bio11-2', title: 'Chapter 2: Biological Classification' },
+      { id: 'ch-bio11-3', title: 'Chapter 3: Plant Kingdom' },
+      { id: 'ch-bio11-4', title: 'Chapter 4: Animal Kingdom' },
+      { id: 'ch-bio11-5', title: 'Chapter 5: Morphology of Flowering Plants' },
+      { id: 'ch-bio11-6', title: 'Chapter 6: Anatomy of Flowering Plants' },
+      { id: 'ch-bio11-7', title: 'Chapter 7: Structural Organisation in Animals' },
+      { id: 'ch-bio11-8', title: 'Chapter 8: Cell: The Unit of Life' },
+      { id: 'ch-bio11-9', title: 'Chapter 9: Biomolecules' },
+      { id: 'ch-bio11-10', title: 'Chapter 10: Cell Cycle and Cell Division' },
+      { id: 'ch-bio11-11', title: 'Chapter 11: Photosynthesis in Higher Plants' },
+      { id: 'ch-bio11-12', title: 'Chapter 12: Respiration in Plants' },
+      { id: 'ch-bio11-13', title: 'Chapter 13: Plant Growth and Development' },
+      { id: 'ch-bio11-14', title: 'Chapter 14: Breathing and Exchange of Gases' },
+      { id: 'ch-bio11-15', title: 'Chapter 15: Body Fluids and Circulation' },
+      { id: 'ch-bio11-16', title: 'Chapter 16: Excretory Products and their Elimination' },
+      { id: 'ch-bio11-17', title: 'Chapter 17: Locomotion and Movement' },
+      { id: 'ch-bio11-18', title: 'Chapter 18: Neural Control and Coordination' },
+      { id: 'ch-bio11-19', title: 'Chapter 19: Chemical Coordination and Integration' }
+    ]
+  },
+  {
+    id: 'book-cs-11',
+    title: 'Computer Science with Python Class 11',
+    subject: 'Computer Science',
+    classLevel: 'Class 11',
+    chapters: [
+      { id: 'ch-cs11-1', title: 'Chapter 1: Computer System Overview & Memory' },
+      { id: 'ch-cs11-2', title: 'Chapter 2: Encoding Schemes and Number System' },
+      { id: 'ch-cs11-3', title: 'Chapter 3: Boolean Logic & Emerging Trends (AI, IoT, Cloud)' },
+      { id: 'ch-cs11-4', title: 'Chapter 4: Introduction to Problem Solving & Algorithms' },
+      { id: 'ch-cs11-5', title: 'Chapter 5: Getting Started with Python & Data Handling' },
+      { id: 'ch-cs11-6', title: 'Chapter 6: Flow of Control (Conditionals & Loops)' },
+      { id: 'ch-cs11-7', title: 'Chapter 7: Functions & Python Modules' },
+      { id: 'ch-cs11-8', title: 'Chapter 8: Strings in Python' },
+      { id: 'ch-cs11-9', title: 'Chapter 9: Lists in Python' },
+      { id: 'ch-cs11-10', title: 'Chapter 10: Tuples and Dictionaries' },
+      { id: 'ch-cs11-11', title: 'Chapter 11: Society, Law and Cyber Ethics' }
     ]
   },
   {
@@ -200,12 +307,16 @@ export const INITIAL_BOOKS = [
     subject: 'English',
     classLevel: 'Class 11',
     chapters: [
-      { id: 'ch-eng11-1', title: 'Chapter 1: The Portrait of a Lady' },
+      { id: 'ch-eng11-1', title: 'Chapter 1: The Portrait of a Lady (Hornbill)' },
       { id: 'ch-eng11-2', title: 'Chapter 2: We\'re Not Afraid to Die... If We Can All Be Together' },
       { id: 'ch-eng11-3', title: 'Chapter 3: Discovering Tut: The Saga Continues' },
-      { id: 'ch-eng11-4', title: 'Chapter 4: A Photograph & The Laburnum Top (Poetry)' },
-      { id: 'ch-eng11-5', title: 'Chapter 5: The Summer of the Beautiful White Horse' },
-      { id: 'ch-eng11-6', title: 'Chapter 6: Formal Letters, Note Making & Grammar' }
+      { id: 'ch-eng11-7', title: 'Chapter 4: The Adventure & Silk Road' },
+      { id: 'ch-eng11-4', title: 'Chapter 5: A Photograph, The Laburnum Top & The Voice of the Rain (Poetry)' },
+      { id: 'ch-eng11-8', title: 'Chapter 6: Childhood & Father to Son (Poetry)' },
+      { id: 'ch-eng11-5', title: 'Chapter 7: The Summer of the Beautiful White Horse (Snapshots)' },
+      { id: 'ch-eng11-9', title: 'Chapter 8: The Address & Mother\'s Day' },
+      { id: 'ch-eng11-10', title: 'Chapter 9: Birth & The Tale of Melon City' },
+      { id: 'ch-eng11-6', title: 'Chapter 10: Note Making, Summarising, Posters, Letters & Grammar' }
     ]
   },
 
@@ -214,23 +325,28 @@ export const INITIAL_BOOKS = [
   // ==========================================
   {
     id: 'book-sci-10',
-    title: 'NCERT Science & Technology',
+    title: 'NCERT Science & Technology Class 10',
     subject: 'Science',
     classLevel: 'Class 10',
     chapters: [
       { id: 'ch-sci-1', title: 'Chapter 1: Chemical Reactions and Equations' },
       { id: 'ch-sci-2', title: 'Chapter 2: Acids, Bases and Salts' },
       { id: 'ch-sci-3', title: 'Chapter 3: Metals and Non-metals' },
-      { id: 'ch-sci-4', title: 'Chapter 4: Life Processes' },
-      { id: 'ch-sci-5', title: 'Chapter 5: Control and Coordination' },
-      { id: 'ch-sci-6', title: 'Chapter 6: Light - Reflection and Refraction' },
-      { id: 'ch-sci-7', title: 'Chapter 7: Electricity & Magnetic Effects' },
-      { id: 'ch-sci-8', title: 'Chapter 8: Our Environment' },
+      { id: 'ch-sci-9', title: 'Chapter 4: Carbon and its Compounds' },
+      { id: 'ch-sci-4', title: 'Chapter 5: Life Processes' },
+      { id: 'ch-sci-5', title: 'Chapter 6: Control and Coordination' },
+      { id: 'ch-sci-10', title: 'Chapter 7: How do Organisms Reproduce?' },
+      { id: 'ch-sci-11', title: 'Chapter 8: Heredity' },
+      { id: 'ch-sci-6', title: 'Chapter 9: Light – Reflection and Refraction' },
+      { id: 'ch-sci-12', title: 'Chapter 10: The Human Eye and the Colourful World' },
+      { id: 'ch-sci-7', title: 'Chapter 11: Electricity' },
+      { id: 'ch-sci-13', title: 'Chapter 12: Magnetic Effects of Electric Current' },
+      { id: 'ch-sci-8', title: 'Chapter 13: Our Environment' }
     ]
   },
   {
     id: 'book-math-10',
-    title: 'Mathematics Exemplar & Core',
+    title: 'NCERT Mathematics Class 10',
     subject: 'Mathematics',
     classLevel: 'Class 10',
     chapters: [
@@ -239,50 +355,75 @@ export const INITIAL_BOOKS = [
       { id: 'ch-math-3', title: 'Chapter 3: Pair of Linear Equations in Two Variables' },
       { id: 'ch-math-4', title: 'Chapter 4: Quadratic Equations' },
       { id: 'ch-math-5', title: 'Chapter 5: Arithmetic Progressions' },
-      { id: 'ch-math-6', title: 'Chapter 6: Triangles & Coordinate Geometry' },
-      { id: 'ch-math-7', title: 'Chapter 7: Introduction to Trigonometry' },
-      { id: 'ch-math-8', title: 'Chapter 8: Statistics and Probability' },
+      { id: 'ch-math-6', title: 'Chapter 6: Triangles' },
+      { id: 'ch-math-9', title: 'Chapter 7: Coordinate Geometry' },
+      { id: 'ch-math-7', title: 'Chapter 8: Introduction to Trigonometry' },
+      { id: 'ch-math-10', title: 'Chapter 9: Some Applications of Trigonometry' },
+      { id: 'ch-math-11', title: 'Chapter 10: Circles' },
+      { id: 'ch-math-12', title: 'Chapter 11: Areas Related to Circles' },
+      { id: 'ch-math-13', title: 'Chapter 12: Surface Areas and Volumes' },
+      { id: 'ch-math-8', title: 'Chapter 13: Statistics' },
+      { id: 'ch-math-14', title: 'Chapter 14: Probability' }
     ]
   },
   {
     id: 'book-eng-10',
-    title: 'First Flight: English Language & Literature',
+    title: 'First Flight & Footprints Without Feet: English Class 10',
     subject: 'English',
     classLevel: 'Class 10',
     chapters: [
-      { id: 'ch-eng-1', title: 'Chapter 1: A Letter to God' },
+      { id: 'ch-eng-1', title: 'Chapter 1: A Letter to God & Dust of Snow / Fire and Ice' },
       { id: 'ch-eng-2', title: 'Chapter 2: Nelson Mandela: Long Walk to Freedom' },
       { id: 'ch-eng-3', title: 'Chapter 3: Two Stories about Flying' },
       { id: 'ch-eng-4', title: 'Chapter 4: From the Diary of Anne Frank' },
       { id: 'ch-eng-5', title: 'Chapter 5: Glimpses of India' },
-      { id: 'ch-eng-6', title: 'Chapter 6: The Trees & Fog (Poetry)' },
-      { id: 'ch-eng-7', title: 'Chapter 7: Grammar: Modals, Tenses & Reported Speech' }
+      { id: 'ch-eng-8', title: 'Chapter 6: Mijbil the Otter & Madam Rides the Bus' },
+      { id: 'ch-eng-9', title: 'Chapter 7: The Sermon at Benares & The Proposal' },
+      { id: 'ch-eng-6', title: 'Chapter 8: Poetry: The Trees, Fog, Custard the Dragon & For Anne Gregory' },
+      { id: 'ch-eng-10', title: 'Chapter 9: A Triumph of Surgery & The Thief\'s Story (Footprints)' },
+      { id: 'ch-eng-11', title: 'Chapter 10: The Midnight Visitor, A Question of Trust & Footprints Without Feet' },
+      { id: 'ch-eng-12', title: 'Chapter 11: The Making of a Scientist, The Necklace & Bholi' },
+      { id: 'ch-eng-7', title: 'Chapter 12: Grammar: Tenses, Modals, Subject-Verb Concord & Reported Speech' },
+      { id: 'ch-eng-13', title: 'Chapter 13: Formal Letters, Analytical Paragraphs & Unseen Passages' }
     ]
   },
   {
     id: 'book-sst-10',
-    title: 'Social Science: India and the Contemporary World',
+    title: 'Social Science: History, Geography, Civics & Economics Class 10',
     subject: 'Social Science',
     classLevel: 'Class 10',
     chapters: [
-      { id: 'ch-sst-1', title: 'Chapter 1: The Rise of Nationalism in Europe' },
-      { id: 'ch-sst-2', title: 'Chapter 2: Nationalism in India' },
-      { id: 'ch-sst-3', title: 'Chapter 3: Resources and Development' },
-      { id: 'ch-sst-4', title: 'Chapter 4: Agriculture & Mineral Resources' },
-      { id: 'ch-sst-5', title: 'Chapter 5: Power Sharing & Federalism' },
-      { id: 'ch-sst-6', title: 'Chapter 6: Money and Credit & Globalization' }
+      { id: 'ch-sst-1', title: 'History Ch 1: The Rise of Nationalism in Europe' },
+      { id: 'ch-sst-2', title: 'History Ch 2: Nationalism in India' },
+      { id: 'ch-sst-7', title: 'History Ch 3: The Making of a Global World' },
+      { id: 'ch-sst-8', title: 'History Ch 4: Print Culture and the Modern World' },
+      { id: 'ch-sst-3', title: 'Geography Ch 1: Resources and Development' },
+      { id: 'ch-sst-9', title: 'Geography Ch 2: Forest and Wildlife Resources' },
+      { id: 'ch-sst-10', title: 'Geography Ch 3: Water Resources' },
+      { id: 'ch-sst-4', title: 'Geography Ch 4: Agriculture' },
+      { id: 'ch-sst-11', title: 'Geography Ch 5: Minerals and Energy Resources' },
+      { id: 'ch-sst-12', title: 'Geography Ch 6: Manufacturing Industries & Lifelines of National Economy' },
+      { id: 'ch-sst-5', title: 'Civics Ch 1: Power Sharing & Federalism' },
+      { id: 'ch-sst-13', title: 'Civics Ch 2: Gender, Religion and Caste' },
+      { id: 'ch-sst-14', title: 'Civics Ch 3: Political Parties & Outcomes of Democracy' },
+      { id: 'ch-sst-15', title: 'Economics Ch 1: Development & Sectors of the Indian Economy' },
+      { id: 'ch-sst-6', title: 'Economics Ch 2: Money and Credit & Globalisation' }
     ]
   },
   {
     id: 'book-cs-10',
-    title: 'Computer Applications & Coding',
+    title: 'Computer Applications & Artificial Intelligence Class 10',
     subject: 'Computer Science',
     classLevel: 'Class 10',
     chapters: [
-      { id: 'ch-cs-1', title: 'Chapter 1: Networking Basics & Internet Protocols' },
-      { id: 'ch-cs-2', title: 'Chapter 2: HTML5, CSS and Web Designing' },
-      { id: 'ch-cs-3', title: 'Chapter 3: Cyber Ethics, Security & Digital Footprints' },
-      { id: 'ch-cs-4', title: 'Chapter 4: Python Basics & Algorithms' }
+      { id: 'ch-cs-1', title: 'Chapter 1: Networking Basics & Internet Services' },
+      { id: 'ch-cs-2', title: 'Chapter 2: HTML5: Tables, Lists, Links & Forms' },
+      { id: 'ch-cs-5', title: 'Chapter 3: Cascading Style Sheets (CSS)' },
+      { id: 'ch-cs-3', title: 'Chapter 4: Cyber Ethics, Privacy & Digital Footprints' },
+      { id: 'ch-cs-4', title: 'Chapter 5: Python Programming & Data Handling' },
+      { id: 'ch-cs-6', title: 'Chapter 6: Introduction to Artificial Intelligence & Project Cycle' },
+      { id: 'ch-cs-7', title: 'Chapter 7: Data Science & Computer Vision Basics' },
+      { id: 'ch-cs-8', title: 'Chapter 8: Natural Language Processing (NLP) & Model Evaluation' }
     ]
   },
 
@@ -301,9 +442,12 @@ export const INITIAL_BOOKS = [
       { id: 'ch-sci9-4', title: 'Chapter 4: Structure of the Atom' },
       { id: 'ch-sci9-5', title: 'Chapter 5: The Fundamental Unit of Life (Cell)' },
       { id: 'ch-sci9-6', title: 'Chapter 6: Tissues (Plant & Animal)' },
-      { id: 'ch-sci9-7', title: 'Chapter 7: Motion & Laws of Motion' },
-      { id: 'ch-sci9-8', title: 'Chapter 8: Gravitation and Floatation' },
-      { id: 'ch-sci9-9', title: 'Chapter 9: Work, Energy and Sound' }
+      { id: 'ch-sci9-7', title: 'Chapter 7: Motion' },
+      { id: 'ch-sci9-10', title: 'Chapter 8: Force and Laws of Motion' },
+      { id: 'ch-sci9-8', title: 'Chapter 9: Gravitation' },
+      { id: 'ch-sci9-9', title: 'Chapter 10: Work and Energy' },
+      { id: 'ch-sci9-11', title: 'Chapter 11: Sound' },
+      { id: 'ch-sci9-12', title: 'Chapter 12: Improvement in Food Resources' }
     ]
   },
   {
@@ -313,12 +457,17 @@ export const INITIAL_BOOKS = [
     classLevel: 'Class 9',
     chapters: [
       { id: 'ch-math9-1', title: 'Chapter 1: Number Systems' },
-      { id: 'ch-math9-2', title: 'Chapter 2: Polynomials & Algebraic Identities' },
-      { id: 'ch-math9-3', title: 'Chapter 3: Coordinate Geometry & Linear Equations' },
-      { id: 'ch-math9-4', title: 'Chapter 4: Lines, Angles and Triangles' },
-      { id: 'ch-math9-5', title: 'Chapter 5: Quadrilaterals and Circles' },
-      { id: 'ch-math9-6', title: 'Chapter 6: Heron\'s Formula & Surface Areas and Volumes' },
-      { id: 'ch-math9-7', title: 'Chapter 7: Statistics and Data Analysis' }
+      { id: 'ch-math9-2', title: 'Chapter 2: Polynomials' },
+      { id: 'ch-math9-3', title: 'Chapter 3: Coordinate Geometry' },
+      { id: 'ch-math9-8', title: 'Chapter 4: Linear Equations in Two Variables' },
+      { id: 'ch-math9-9', title: 'Chapter 5: Introduction to Euclid\'s Geometry' },
+      { id: 'ch-math9-4', title: 'Chapter 6: Lines and Angles' },
+      { id: 'ch-math9-10', title: 'Chapter 7: Triangles' },
+      { id: 'ch-math9-5', title: 'Chapter 8: Quadrilaterals' },
+      { id: 'ch-math9-11', title: 'Chapter 9: Circles' },
+      { id: 'ch-math9-6', title: 'Chapter 10: Heron\'s Formula' },
+      { id: 'ch-math9-12', title: 'Chapter 11: Surface Areas and Volumes' },
+      { id: 'ch-math9-7', title: 'Chapter 12: Statistics' }
     ]
   },
   {
@@ -327,36 +476,59 @@ export const INITIAL_BOOKS = [
     subject: 'English',
     classLevel: 'Class 9',
     chapters: [
-      { id: 'ch-eng9-1', title: 'Chapter 1: The Fun They Had' },
+      { id: 'ch-eng9-1', title: 'Chapter 1: The Fun They Had (Beehive)' },
       { id: 'ch-eng9-2', title: 'Chapter 2: The Sound of Music' },
       { id: 'ch-eng9-3', title: 'Chapter 3: The Little Girl & A Truly Beautiful Mind' },
-      { id: 'ch-eng9-4', title: 'Chapter 4: The Road Not Taken & Wind (Poetry)' },
-      { id: 'ch-eng9-5', title: 'Chapter 5: The Lost Child & The Adventures of Toto' },
-      { id: 'ch-eng9-6', title: 'Chapter 6: Descriptive Paragraphs & Diary Entry' }
+      { id: 'ch-eng9-7', title: 'Chapter 4: The Snake and the Mirror & My Childhood' },
+      { id: 'ch-eng9-8', title: 'Chapter 5: Reach for the Top, Kathmandu & If I Were You' },
+      { id: 'ch-eng9-4', title: 'Chapter 6: Poetry: The Road Not Taken, Wind & Rain on the Roof' },
+      { id: 'ch-eng9-9', title: 'Chapter 7: Poetry: The Lake Isle of Innisfree & A Legend of the Northland' },
+      { id: 'ch-eng9-5', title: 'Chapter 8: Moments: The Lost Child, The Adventures of Toto & Iswaran' },
+      { id: 'ch-eng9-10', title: 'Chapter 9: Moments: In the Kingdom of Fools, The Happy Prince & The Last Leaf' },
+      { id: 'ch-eng9-6', title: 'Chapter 10: Writing & Grammar: Descriptive Paragraph, Diary Entry, Story & Tenses' }
     ]
   },
   {
     id: 'book-sst-9',
-    title: 'Social Science: Contemporary India Class 9',
+    title: 'Social Science: History, Geography, Civics & Economics Class 9',
     subject: 'Social Science',
     classLevel: 'Class 9',
     chapters: [
-      { id: 'ch-sst9-1', title: 'Chapter 1: The French Revolution' },
-      { id: 'ch-sst9-2', title: 'Chapter 2: Socialism in Europe and the Russian Revolution' },
-      { id: 'ch-sst9-3', title: 'Chapter 3: India - Size and Location & Physical Features' },
-      { id: 'ch-sst9-4', title: 'Chapter 4: Drainage & Climate of India' },
-      { id: 'ch-sst9-5', title: 'Chapter 5: What is Democracy? Why Democracy?' },
-      { id: 'ch-sst9-6', title: 'Chapter 6: Electoral Politics & Working of Institutions' },
-      { id: 'ch-sst9-7', title: 'Chapter 7: The Story of Village Palampur & People as Resource' }
+      { id: 'ch-sst9-1', title: 'History Ch 1: The French Revolution' },
+      { id: 'ch-sst9-2', title: 'History Ch 2: Socialism in Europe and the Russian Revolution' },
+      { id: 'ch-sst9-8', title: 'History Ch 3: Nazism and the Rise of Hitler' },
+      { id: 'ch-sst9-9', title: 'History Ch 4: Forest Society, Colonialism & Pastoralists' },
+      { id: 'ch-sst9-3', title: 'Geography Ch 1: India – Size and Location & Physical Features' },
+      { id: 'ch-sst9-4', title: 'Geography Ch 2: Drainage & Climate' },
+      { id: 'ch-sst9-10', title: 'Geography Ch 3: Natural Vegetation, Wildlife & Population' },
+      { id: 'ch-sst9-5', title: 'Civics Ch 1: What is Democracy? Why Democracy?' },
+      { id: 'ch-sst9-11', title: 'Civics Ch 2: Constitutional Design & Electoral Politics' },
+      { id: 'ch-sst9-6', title: 'Civics Ch 3: Working of Institutions & Democratic Rights' },
+      { id: 'ch-sst9-7', title: 'Economics Ch 1: The Story of Village Palampur & People as Resource' },
+      { id: 'ch-sst9-12', title: 'Economics Ch 2: Poverty as a Challenge & Food Security in India' }
+    ]
+  },
+  {
+    id: 'book-cs-9',
+    title: 'Computer Applications & AI Foundations Class 9',
+    subject: 'Computer Science',
+    classLevel: 'Class 9',
+    chapters: [
+      { id: 'ch-cs9-1', title: 'Chapter 1: Computer System, Hardware & Software' },
+      { id: 'ch-cs9-2', title: 'Chapter 2: Cyber Safety, Security & Cloud Computing' },
+      { id: 'ch-cs9-3', title: 'Chapter 3: Office Tools: Word Processing, Spreadsheets & Presentations' },
+      { id: 'ch-cs9-4', title: 'Chapter 4: Introduction to Python Programming' },
+      { id: 'ch-cs9-5', title: 'Chapter 5: Introduction to Artificial Intelligence & AI Ethics' },
+      { id: 'ch-cs9-6', title: 'Chapter 6: AI Project Cycle & Neural Networks Basics' }
     ]
   },
 
   // ==========================================
-  // JUNIOR CLASSES (CLASS 6, 7, 8)
+  // CLASS 8 CURRICULUM
   // ==========================================
   {
     id: 'book-sci-8',
-    title: 'General Science Class 8',
+    title: 'NCERT Science Class 8',
     subject: 'Science',
     classLevel: 'Class 8',
     chapters: [
@@ -366,24 +538,86 @@ export const INITIAL_BOOKS = [
       { id: 'ch-sci8-4', title: 'Chapter 4: Combustion and Flame' },
       { id: 'ch-sci8-5', title: 'Chapter 5: Conservation of Plants and Animals' },
       { id: 'ch-sci8-6', title: 'Chapter 6: Reproduction in Animals' },
-      { id: 'ch-sci8-7', title: 'Chapter 7: Force, Pressure and Friction' },
-      { id: 'ch-sci8-8', title: 'Chapter 8: Sound & Chemical Effects of Electric Current' },
-      { id: 'ch-sci8-9', title: 'Chapter 9: Light and Vision' }
+      { id: 'ch-sci8-10', title: 'Chapter 7: Reaching the Age of Adolescence' },
+      { id: 'ch-sci8-7', title: 'Chapter 8: Force and Pressure' },
+      { id: 'ch-sci8-11', title: 'Chapter 9: Friction' },
+      { id: 'ch-sci8-8', title: 'Chapter 10: Sound' },
+      { id: 'ch-sci8-12', title: 'Chapter 11: Chemical Effects of Electric Current' },
+      { id: 'ch-sci8-13', title: 'Chapter 12: Some Natural Phenomena' },
+      { id: 'ch-sci8-9', title: 'Chapter 13: Light' }
     ]
   },
   {
     id: 'book-math-8',
-    title: 'Mathematics Class 8',
+    title: 'NCERT Mathematics Class 8',
     subject: 'Mathematics',
     classLevel: 'Class 8',
     chapters: [
       { id: 'ch-math8-1', title: 'Chapter 1: Rational Numbers' },
       { id: 'ch-math8-2', title: 'Chapter 2: Linear Equations in One Variable' },
       { id: 'ch-math8-3', title: 'Chapter 3: Understanding Quadrilaterals' },
-      { id: 'ch-math8-4', title: 'Chapter 4: Data Handling & Squares and Square Roots' },
-      { id: 'ch-math8-5', title: 'Chapter 5: Cubes and Cube Roots & Comparing Quantities' },
-      { id: 'ch-math8-6', title: 'Chapter 6: Algebraic Expressions and Identities' },
-      { id: 'ch-math8-7', title: 'Chapter 7: Mensuration & Exponents and Powers' }
+      { id: 'ch-math8-4', title: 'Chapter 4: Data Handling' },
+      { id: 'ch-math8-8', title: 'Chapter 5: Squares and Square Roots' },
+      { id: 'ch-math8-5', title: 'Chapter 6: Cubes and Cube Roots' },
+      { id: 'ch-math8-9', title: 'Chapter 7: Comparing Quantities' },
+      { id: 'ch-math8-6', title: 'Chapter 8: Algebraic Expressions and Identities' },
+      { id: 'ch-math8-7', title: 'Chapter 9: Mensuration' },
+      { id: 'ch-math8-10', title: 'Chapter 10: Exponents and Powers' },
+      { id: 'ch-math8-11', title: 'Chapter 11: Direct and Inverse Proportions' },
+      { id: 'ch-math8-12', title: 'Chapter 12: Factorisation' },
+      { id: 'ch-math8-13', title: 'Chapter 13: Introduction to Graphs' }
+    ]
+  },
+  {
+    id: 'book-eng-8',
+    title: 'Honeydew & It So Happened: English Class 8',
+    subject: 'English',
+    classLevel: 'Class 8',
+    chapters: [
+      { id: 'ch-eng8-1', title: 'Chapter 1: The Best Christmas Present in the World' },
+      { id: 'ch-eng8-2', title: 'Chapter 2: The Tsunami & Glimpses of the Past' },
+      { id: 'ch-eng8-3', title: 'Chapter 3: Bepin Choudhury\'s Lapse of Memory' },
+      { id: 'ch-eng8-4', title: 'Chapter 4: The Summit Within & This is Jody\'s Fawn' },
+      { id: 'ch-eng8-5', title: 'Chapter 5: A Visit to Cambridge & A Short Monsoon Diary' },
+      { id: 'ch-eng8-6', title: 'Chapter 6: Poetry: The Ant and the Cricket, Geography Lesson & Macavity' },
+      { id: 'ch-eng8-7', title: 'Chapter 7: Supplementary: How the Camel Got His Hump & Children at Work' },
+      { id: 'ch-eng8-8', title: 'Chapter 8: Supplementary: The Selfish Giant, The Treasure Within & Princess September' },
+      { id: 'ch-eng8-9', title: 'Chapter 9: Grammar: Active/Passive Voice, Modals, Clauses & Reported Speech' },
+      { id: 'ch-eng8-10', title: 'Chapter 10: Writing: Notice, Formal Letter, Story & Comprehension' }
+    ]
+  },
+  {
+    id: 'book-sst-8',
+    title: 'Social Science: History, Geography & Civics Class 8',
+    subject: 'Social Science',
+    classLevel: 'Class 8',
+    chapters: [
+      { id: 'ch-sst8-1', title: 'History Ch 1: How, When and Where & From Trade to Territory' },
+      { id: 'ch-sst8-2', title: 'History Ch 2: Ruling the Countryside & Tribals, Dikus' },
+      { id: 'ch-sst8-3', title: 'History Ch 3: When People Rebel (1857 and After)' },
+      { id: 'ch-sst8-4', title: 'History Ch 4: Civilising the "Native", Educating the Nation & Women, Caste Reform' },
+      { id: 'ch-sst8-5', title: 'History Ch 5: The Making of the National Movement (1870s–1947)' },
+      { id: 'ch-sst8-6', title: 'Geography Ch 1: Resources & Land, Soil, Water, Natural Vegetation' },
+      { id: 'ch-sst8-7', title: 'Geography Ch 2: Agriculture & Industries' },
+      { id: 'ch-sst8-8', title: 'Geography Ch 3: Human Resources' },
+      { id: 'ch-sst8-9', title: 'Civics Ch 1: The Indian Constitution & Understanding Secularism' },
+      { id: 'ch-sst8-10', title: 'Civics Ch 2: Parliament, Making of Laws & Judiciary' },
+      { id: 'ch-sst8-11', title: 'Civics Ch 3: Understanding Marginalisation & Public Facilities' }
+    ]
+  },
+  {
+    id: 'book-cs-8',
+    title: 'Computer Science & Coding Class 8',
+    subject: 'Computer Science',
+    classLevel: 'Class 8',
+    chapters: [
+      { id: 'ch-cs8-1', title: 'Chapter 1: Operating Systems & Computer Networks' },
+      { id: 'ch-cs8-2', title: 'Chapter 2: Algorithms, Flowcharts & Logic Building' },
+      { id: 'ch-cs8-3', title: 'Chapter 3: Introduction to Python & Conditional Statements' },
+      { id: 'ch-cs8-4', title: 'Chapter 4: Loops & Functions in Python' },
+      { id: 'ch-cs8-5', title: 'Chapter 5: HTML5 & Web Page Formatting' },
+      { id: 'ch-cs8-6', title: 'Chapter 6: Introduction to Artificial Intelligence & Smart Systems' },
+      { id: 'ch-cs8-7', title: 'Chapter 7: Cyber Security & Safe Digital Practices' }
     ]
   }
 ];
@@ -395,19 +629,23 @@ export function getBooksForClass(classLevel, allBooks = INITIAL_BOOKS) {
     return matching;
   }
 
-  // If class is 1-7 or not listed, generate dynamic subject books for that class
+  // Dynamic comprehensive books for Classes 1-7
   return [
     {
       id: `book-gen-sci-${classLevel}`,
-      title: `${classLevel} Science & Nature`,
+      title: `${classLevel} Science & Environmental Studies`,
       subject: 'Science',
       classLevel: classLevel,
       chapters: [
-        { id: `ch-${classLevel}-sci-1`, title: 'Chapter 1: Matter and Materials' },
-        { id: `ch-${classLevel}-sci-2`, title: 'Chapter 2: Living Organisms and Environment' },
-        { id: `ch-${classLevel}-sci-3`, title: 'Chapter 3: Food and Nutrition' },
-        { id: `ch-${classLevel}-sci-4`, title: 'Chapter 4: Light, Electricity and Magnetism' },
-        { id: `ch-${classLevel}-sci-5`, title: 'Chapter 5: Natural Phenomena' }
+        { id: `ch-${classLevel}-sci-1`, title: 'Chapter 1: Nutrition in Plants and Animals' },
+        { id: `ch-${classLevel}-sci-2`, title: 'Chapter 2: Matter, Materials and Changes Around Us' },
+        { id: `ch-${classLevel}-sci-3`, title: 'Chapter 3: Living Organisms, Habitats and Adaptations' },
+        { id: `ch-${classLevel}-sci-4`, title: 'Chapter 4: Heat, Temperature and Weather' },
+        { id: `ch-${classLevel}-sci-5`, title: 'Chapter 5: Acids, Bases and Salts' },
+        { id: `ch-${classLevel}-sci-6`, title: 'Chapter 6: Motion, Force and Time' },
+        { id: `ch-${classLevel}-sci-7`, title: 'Chapter 7: Light, Shadows and Reflections' },
+        { id: `ch-${classLevel}-sci-8`, title: 'Chapter 8: Electricity, Circuits and Magnetism' },
+        { id: `ch-${classLevel}-sci-9`, title: 'Chapter 9: Water, Air and Conservation of Forests' }
       ]
     },
     {
@@ -416,34 +654,61 @@ export function getBooksForClass(classLevel, allBooks = INITIAL_BOOKS) {
       subject: 'Mathematics',
       classLevel: classLevel,
       chapters: [
-        { id: `ch-${classLevel}-math-1`, title: 'Chapter 1: Number Systems and Arithmetic' },
-        { id: `ch-${classLevel}-math-2`, title: 'Chapter 2: Fractions, Decimals and Percentages' },
-        { id: `ch-${classLevel}-math-3`, title: 'Chapter 3: Basic Algebra and Equations' },
-        { id: `ch-${classLevel}-math-4`, title: 'Chapter 4: Geometry, Angles and Shapes' },
-        { id: `ch-${classLevel}-math-5`, title: 'Chapter 5: Perimeter, Area and Mensuration' }
+        { id: `ch-${classLevel}-math-1`, title: 'Chapter 1: Knowing Our Numbers & Integers' },
+        { id: `ch-${classLevel}-math-2`, title: 'Chapter 2: Whole Numbers, Factors and Multiples' },
+        { id: `ch-${classLevel}-math-3`, title: 'Chapter 3: Fractions and Decimals' },
+        { id: `ch-${classLevel}-math-4`, title: 'Chapter 4: Ratio, Proportion and Percentages' },
+        { id: `ch-${classLevel}-math-5`, title: 'Chapter 5: Basic Algebra and Simple Equations' },
+        { id: `ch-${classLevel}-math-6`, title: 'Chapter 6: Lines, Angles and Triangles' },
+        { id: `ch-${classLevel}-math-7`, title: 'Chapter 7: Symmetry and Practical Geometry' },
+        { id: `ch-${classLevel}-math-8`, title: 'Chapter 8: Perimeter, Area and Mensuration' },
+        { id: `ch-${classLevel}-math-9`, title: 'Chapter 9: Data Handling and Graphs' }
       ]
     },
     {
       id: `book-gen-eng-${classLevel}`,
-      title: `${classLevel} English Language & Grammar`,
+      title: `${classLevel} English Language, Literature & Grammar`,
       subject: 'English',
       classLevel: classLevel,
       chapters: [
-        { id: `ch-${classLevel}-eng-1`, title: 'Chapter 1: Reading Comprehension & Passages' },
-        { id: `ch-${classLevel}-eng-2`, title: 'Chapter 2: English Literature Stories & Poetry' },
-        { id: `ch-${classLevel}-eng-3`, title: 'Chapter 3: Grammar: Parts of Speech, Tenses & Voice' },
-        { id: `ch-${classLevel}-eng-4`, title: 'Chapter 4: Creative Writing: Paragraphs, Letters & Essays' }
+        { id: `ch-${classLevel}-eng-1`, title: 'Chapter 1: Unseen Reading Comprehension Passages' },
+        { id: `ch-${classLevel}-eng-2`, title: 'Chapter 2: Prose: Moral Stories & Biographies' },
+        { id: `ch-${classLevel}-eng-3`, title: 'Chapter 3: Poetry: Rhythm, Imagery and Comprehension' },
+        { id: `ch-${classLevel}-eng-4`, title: 'Chapter 4: Parts of Speech: Nouns, Pronouns, Adjectives & Adverbs' },
+        { id: `ch-${classLevel}-eng-5`, title: 'Chapter 5: Verbs, Tenses and Subject-Verb Agreement' },
+        { id: `ch-${classLevel}-eng-6`, title: 'Chapter 6: Prepositions, Conjunctions and Punctuation' },
+        { id: `ch-${classLevel}-eng-7`, title: 'Chapter 7: Active/Passive Voice & Direct/Indirect Speech' },
+        { id: `ch-${classLevel}-eng-8`, title: 'Chapter 8: Creative Writing: Paragraphs, Applications, Letters & Stories' }
       ]
     },
     {
       id: `book-gen-sst-${classLevel}`,
-      title: `${classLevel} Social Studies & History`,
+      title: `${classLevel} Social Studies (History, Geography & Civics)`,
       subject: 'Social Science',
       classLevel: classLevel,
       chapters: [
-        { id: `ch-${classLevel}-sst-1`, title: 'Chapter 1: History: Ancient and Medieval Periods' },
-        { id: `ch-${classLevel}-sst-2`, title: 'Chapter 2: Geography: Earth, Continents and Oceans' },
-        { id: `ch-${classLevel}-sst-3`, title: 'Chapter 3: Civics: Government, Citizens and Rights' }
+        { id: `ch-${classLevel}-sst-1`, title: 'History Ch 1: What, Where, How and When (Early Societies)' },
+        { id: `ch-${classLevel}-sst-2`, title: 'History Ch 2: Ancient Civilisations, Kingdoms & Empires' },
+        { id: `ch-${classLevel}-sst-3`, title: 'History Ch 3: Medieval India, Culture and Heritage' },
+        { id: `ch-${classLevel}-sst-4`, title: 'Geography Ch 1: The Earth in the Solar System & Globe' },
+        { id: `ch-${classLevel}-sst-5`, title: 'Geography Ch 2: Major Landforms, Continents and Oceans' },
+        { id: `ch-${classLevel}-sst-6`, title: 'Geography Ch 3: Climate, Natural Vegetation and Wildlife' },
+        { id: `ch-${classLevel}-sst-7`, title: 'Civics Ch 1: Understanding Diversity and Equality' },
+        { id: `ch-${classLevel}-sst-8`, title: 'Civics Ch 2: Local & State Government, Democracy and Rights' }
+      ]
+    },
+    {
+      id: `book-gen-cs-${classLevel}`,
+      title: `${classLevel} Computer Science & Coding`,
+      subject: 'Computer Science',
+      classLevel: classLevel,
+      chapters: [
+        { id: `ch-${classLevel}-cs-1`, title: 'Chapter 1: Computer Hardware, Software & Memory' },
+        { id: `ch-${classLevel}-cs-2`, title: 'Chapter 2: Operating Systems & File Management' },
+        { id: `ch-${classLevel}-cs-3`, title: 'Chapter 3: Word Processing & Presentation Skills' },
+        { id: `ch-${classLevel}-cs-4`, title: 'Chapter 4: Spreadsheets, Formulas & Charts' },
+        { id: `ch-${classLevel}-cs-5`, title: 'Chapter 5: Algorithms, Flowcharts & Block Coding (Scratch)' },
+        { id: `ch-${classLevel}-cs-6`, title: 'Chapter 6: Internet Safety, Digital Citizenship & AI Awareness' }
       ]
     }
   ];
@@ -671,15 +936,51 @@ export const INITIAL_QUESTION_BANK = [
     text: 'Prove that: (sin θ - 2 sin³ θ) / (2 cos³ θ - cos θ) = tan θ. Also state the trigonometric identities utilized.',
     answer: 'Numerator: sin θ(1 - 2 sin² θ) = sin θ(cos 2θ). Denominator: cos θ(2 cos² θ - 1) = cos θ(cos 2θ). Ratio = tan θ.',
     answerLinesCount: 12
+  },
+  {
+    id: 'q-sci-8',
+    bookId: 'book-sci-10',
+    chapterId: 'ch-sci-6',
+    type: 'case_study',
+    marks: 4,
+    text: 'Read the following passage carefully and answer the questions that follow:',
+    passage: 'A student places a candle flame in front of a concave mirror of focal length 15 cm to project a sharp inverted image on a white screen kept in the laboratory. When the candle is placed at 30 cm from the pole, a clear image of the exact same size is formed on the screen. Moving the candle closer to 20 cm shifts the image farther away and enlarges it.',
+    subQuestions: [
+      { label: '(i)', text: 'What is the radius of curvature of the concave mirror?', marks: 1 },
+      { label: '(ii)', text: 'Where is the image formed when the candle is at 30 cm?', marks: 1 },
+      { label: '(iii)', text: 'Calculate the image distance when the candle is placed at 20 cm from the mirror.', marks: 2 }
+    ],
+    answer: '(i) R = 2f = 30 cm. (ii) At 30 cm in front of the mirror (at C). (iii) Using 1/f = 1/v + 1/u: 1/(-15) = 1/v + 1/(-20) => v = -60 cm.',
+    answerLinesCount: 8
+  },
+  {
+    id: 'q-math-8',
+    bookId: 'book-math-10',
+    chapterId: 'ch-math-5',
+    type: 'case_study',
+    marks: 4,
+    text: 'Read the following case study and answer the questions below:',
+    passage: 'A school auditorium has 20 seats in the first row, 24 seats in the second row, 28 seats in the third row, and so on, forming an arithmetic progression. The auditorium has a total of 15 rows.',
+    subQuestions: [
+      { label: '(i)', text: 'Find the common difference in the number of seats between consecutive rows.', marks: 1 },
+      { label: '(ii)', text: 'How many seats are there in the 10th row?', marks: 1 },
+      { label: '(iii)', text: 'Calculate the total seating capacity of the auditorium.', marks: 2 }
+    ],
+    answer: '(i) d = 4. (ii) a_10 = 20 + 9(4) = 56 seats. (iii) S_15 = (15/2)[40 + 14(4)] = 720 seats.',
+    answerLinesCount: 8
   }
 ];
 
 export const QUESTION_TYPES_CONFIG = [
   { id: 'fillups', label: 'Fill in the Blanks', defaultMarks: 1, defaultLines: 1 },
   { id: 'mcq', label: 'Multiple Choice Questions (MCQ)', defaultMarks: 1, defaultLines: 1 },
+  { id: 'assertion_reason', label: 'Assertion & Reason', defaultMarks: 1, defaultLines: 1 },
   { id: 'true_false', label: 'True / False', defaultMarks: 1, defaultLines: 1 },
   { id: 'matching', label: 'Match the Following', defaultMarks: 4, defaultLines: 4 },
   { id: 'vsa', label: 'Very Short Answers (VSA)', defaultMarks: 2, defaultLines: 3 },
   { id: 'sa', label: 'Short Answers (SA)', defaultMarks: 3, defaultLines: 6 },
-  { id: 'la', label: 'Long Answers (LA)', defaultMarks: 5, defaultLines: 12 }
+  { id: 'la', label: 'Long Answers (LA)', defaultMarks: 5, defaultLines: 12 },
+  { id: 'case_study', label: 'Case Study / Passage Based', defaultMarks: 4, defaultLines: 8 }
 ];
+
+export const BLOOM_LEVELS = ['Remember', 'Understand', 'Apply', 'Analyze', 'Evaluate'];

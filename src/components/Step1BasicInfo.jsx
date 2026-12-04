@@ -6,12 +6,7 @@ import {
   Trash2, 
   FileText, 
   Calendar, 
-  GraduationCap, 
-  Tag, 
-  Award, 
-  Clock, 
   BookMarked,
-  Layers,
   ArrowRight
 } from 'lucide-react';
 import LogoPickerModal from './LogoPickerModal';
@@ -40,15 +35,15 @@ export default function Step1BasicInfo({ paperInfo, setPaperInfo, onNext }) {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Intro Banner */}
-      <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
-        <div className="flex items-start justify-between">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 shadow-sm border border-slate-200">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Step 1: School & Examination Profile</h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Step 1: School & Examination Profile</h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Configure your institution details, exam credentials, and paper format mode.
             </p>
           </div>
-          <span className="px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full border border-indigo-200">
+          <span className="self-start sm:self-auto px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full border border-indigo-200">
             Step 1 of 5
           </span>
         </div>
@@ -324,7 +319,7 @@ export default function Step1BasicInfo({ paperInfo, setPaperInfo, onNext }) {
           <button
             type="button"
             onClick={onNext}
-            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition flex items-center gap-2"
+            className="w-full sm:w-auto justify-center px-6 py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition flex items-center gap-2"
           >
             <span>Proceed to Books & Chapters</span>
             <ArrowRight className="w-4 h-4" />

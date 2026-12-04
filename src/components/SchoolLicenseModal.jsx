@@ -1,18 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, 
-  ShieldAlert, 
-  Key, 
   Building2, 
   CheckCircle2, 
   AlertCircle, 
   Lock, 
   RefreshCw, 
-  X, 
-  ExternalLink,
-  Cpu,
-  Layers,
-  Sparkles
+  X
 } from 'lucide-react';
 import { 
   getStoredSchoolLicense, 
@@ -26,7 +20,7 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [schoolInfo, setSchoolInfo] = useState(null);
-  const [shieldStatus, setShieldStatus] = useState(null);
+  const [_shieldStatus, setShieldStatus] = useState(null);
 
   const DEMO_KEYS = [
     { name: 'DPS RK Puram (Enterprise)', key: 'SCH-DPS-2026-X9A' },
@@ -59,7 +53,7 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
         setSchoolInfo(null);
         setError(licenseRes.error || 'Invalid School License Key');
       }
-    } catch (err) {
+    } catch {
       setError('Could not connect to authentication server');
     } finally {
       setLoading(false);
@@ -86,19 +80,19 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 p-5 text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-white/20 backdrop-blur-xs shadow-inner">
-              <ShieldCheck className="w-6 h-6 text-emerald-200" />
+        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 p-4 sm:p-5 text-white flex items-center justify-between flex-shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="p-2 sm:p-2.5 rounded-xl bg-white/20 backdrop-blur-xs shadow-inner flex-shrink-0">
+              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-200" />
             </div>
             <div>
-              <h3 className="font-bold text-base sm:text-lg flex items-center gap-2">
+              <h3 className="font-bold text-sm sm:text-base md:text-lg flex items-center gap-2">
                 School License & Security Shield
               </h3>
-              <p className="text-emerald-100 text-xs">
+              <p className="text-emerald-100 text-[11px] sm:text-xs">
                 Commercial Multi-Tenant Authentication & Threat Defense
               </p>
             </div>
@@ -113,7 +107,7 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto touch-scroll space-y-4 sm:space-y-5 flex-1">
           {/* Active Tenant Status Card */}
           {schoolInfo ? (
             <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -242,7 +236,7 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
         </div>
 
         {/* Footer */}
-        <div className="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between">
+        <div className="bg-slate-50 px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5 flex-shrink-0">
           <span className="text-[11px] text-slate-500 flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             ExamCraft B2B Enterprise Shield v1.0
@@ -250,7 +244,7 @@ export default function SchoolLicenseModal({ isOpen, onClose, onLicenseUpdated }
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition"
+            className="w-full sm:w-auto px-5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs transition text-center"
           >
             Done
           </button>

@@ -8,14 +8,24 @@ import Step5PreviewPaper from './components/Step5PreviewPaper';
 import AiStudio from './components/AiStudio';
 import AiConfigurationModal from './components/AiConfigurationModal';
 import SchoolLicenseModal from './components/SchoolLicenseModal';
+import LayeredAuthPage from './components/LayeredAuthPage';
+import StudentPortal from './components/StudentPortal';
+import TeacherClassroomsView from './components/TeacherClassroomsView';
 import { 
   INITIAL_BOOKS, 
   INITIAL_QUESTION_BANK, 
   SAMPLE_LOGOS 
 } from './data/curriculumData';
 import { getStoredApiKey } from './services/aiService';
+import {
+  getStoredOrgSession,
+  getStoredLmsUser,
+  logoutAllLms
+} from './services/lmsService';
 
 export default function App() {
+  const [activeOrg, setActiveOrg] = useState(() => getStoredOrgSession());
+  const [lmsUser, setLmsUser] = useState(() => getStoredLmsUser());
   const [activeMode, setActiveMode] = useState('ai'); // Default to AI Studio so teachers land right on the AI generator!
   const [currentStep, setCurrentStep] = useState(1);
   const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
@@ -51,12 +61,14 @@ export default function App() {
   // Question Types & Blueprint for Manual Mode
   const [typeAllocation, setTypeAllocation] = useState({
     mcq: { enabled: true, count: 5, marksPerQuestion: 1 },
+    assertion_reason: { enabled: false, count: 2, marksPerQuestion: 1 },
     fillups: { enabled: true, count: 3, marksPerQuestion: 1 },
     true_false: { enabled: true, count: 3, marksPerQuestion: 1 },
     matching: { enabled: true, count: 1, marksPerQuestion: 4 },
     vsa: { enabled: true, count: 3, marksPerQuestion: 2 },
     sa: { enabled: true, count: 3, marksPerQuestion: 3 },
-    la: { enabled: true, count: 2, marksPerQuestion: 5 }
+    la: { enabled: true, count: 2, marksPerQuestion: 5 },
+    case_study: { enabled: true, count: 1, marksPerQuestion: 4 }
   });
 
   // Question Bank & Selected Questions
@@ -171,6 +183,35 @@ export default function App() {
     setCurrentStep(5);
   };
 
+  const handleLogout = () => {
+    logoutAllLms();
+    setLmsUser(null);
+  };
+
+  // Layer 1 & 2 Auth Gate: Organisation License -> Teacher/Student Login
+  if (!activeOrg || !lmsUser) {
+    return (
+      <LayeredAuthPage
+        initialOrg={activeOrg}
+        onAuthenticated={({ org, user }) => {
+          setActiveOrg(org);
+          setLmsUser(user);
+          if (user.role === 'teacher') {
+            setPaperInfo((prev) => ({
+              ...prev,
+              schoolName: org.name || prev.schoolName
+            }));
+          }
+        }}
+      />
+    );
+  }
+
+  // Student Portal: only search/join classrooms & attend tests
+  if (lmsUser.role === 'student') {
+    return <StudentPortal org={activeOrg} student={lmsUser} onLogout={handleLogout} />;
+  }
+
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
       <Header
@@ -183,9 +224,20 @@ export default function App() {
         onOpenKeyModal={() => setIsKeyModalOpen(true)}
         apiKeyActive={apiKeyActive}
         onOpenLicenseModal={() => setIsLicenseModalOpen(true)}
+        lmsUser={lmsUser}
+        onLogout={handleLogout}
       />
 
-      <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 py-4 sm:py-6 md:py-8 px-3 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto">
+        {/* MODE 0: TEACHER CLASSROOMS & STUDENT SUBMISSIONS */}
+        {activeMode === 'classrooms' && (
+          <TeacherClassroomsView
+            org={activeOrg}
+            teacher={lmsUser}
+            onSwitchToCreator={() => setActiveMode('ai')}
+          />
+        )}
+
         {/* MODE 1: AI EXAM STUDIO (Full-page AI Generation & Self-contained Preview) */}
         {activeMode === 'ai' && (
           <AiStudio

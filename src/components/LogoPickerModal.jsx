@@ -26,12 +26,12 @@ export default function LogoPickerModal({ isOpen, onClose, selectedLogo, onSelec
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-2">
             <ImageIcon className="w-5 h-5 text-indigo-400" />
-            <h3 className="font-semibold text-lg">Select School Logo / Crest</h3>
+            <h3 className="font-semibold text-base sm:text-lg">Select School Logo / Crest</h3>
           </div>
           <button 
             onClick={onClose}
@@ -41,7 +41,7 @@ export default function LogoPickerModal({ isOpen, onClose, selectedLogo, onSelec
           </button>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 overflow-y-auto touch-scroll flex-1">
           {/* Preset Gallery */}
           <div>
             <h4 className="text-sm font-semibold text-slate-700 uppercase tracking-wider mb-3">

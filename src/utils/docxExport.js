@@ -13,7 +13,7 @@ import {
 } from 'docx';
 import { saveAs } from 'file-saver';
 
-export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet, includeAnswerKey = false }) {
+export async function generateDocxBlob({ paperInfo, questions, isAnswerBooklet, includeAnswerKey = false, customSectionTitles = {} }) {
   const children = [];
 
   // Top School Header
@@ -189,16 +189,18 @@ export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet,
   // Group questions by type or list sequentially
   const typeTitles = {
     mcq: 'Multiple Choice Questions (1 Mark Each)',
+    assertion_reason: 'Assertion & Reason Questions (1 Mark Each)',
     fillups: 'Fill in the Blanks (1 Mark Each)',
     true_false: 'True or False (1 Mark Each)',
     matching: 'Match the Following',
     vsa: 'Very Short Answer Questions (2 Marks Each)',
     sa: 'Short Answer Questions (3 Marks Each)',
-    la: 'Long Answer Questions (5 Marks Each)'
+    la: 'Long Answer Questions (5 Marks Each)',
+    case_study: 'Case Study / Source-Based Questions'
   };
 
   // Grouping
-  const typeOrder = ['mcq', 'fillups', 'true_false', 'matching', 'vsa', 'sa', 'la'];
+  const typeOrder = ['mcq', 'assertion_reason', 'fillups', 'true_false', 'matching', 'vsa', 'sa', 'la', 'case_study'];
   let qNumber = 1;
 
   typeOrder.forEach((t) => {
@@ -206,13 +208,14 @@ export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet,
     if (list.length === 0) return;
 
     // Section Header
+    const sectionHeaderText = customSectionTitles[t] || `SECTION - ${typeTitles[t] || t.toUpperCase()}`;
     children.push(
       new Paragraph({
         heading: HeadingLevel.HEADING_2,
         spacing: { before: 240, after: 120 },
         children: [
           new TextRun({
-            text: `SECTION - ${typeTitles[t] || t.toUpperCase()}`,
+            text: sectionHeaderText,
             bold: true,
             size: 22,
             color: '1a365d'
@@ -237,8 +240,36 @@ export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet,
         })
       );
 
-      // Options for MCQ
-      if (q.type === 'mcq' && q.options && q.options.length > 0) {
+      // Assertion & Reason statements
+      if (q.type === 'assertion_reason') {
+        if (q.assertion) {
+          children.push(
+            new Paragraph({
+              indent: { left: 300 },
+              spacing: { after: 30 },
+              children: [
+                new TextRun({ text: 'Assertion (A): ', bold: true, size: 20 }),
+                new TextRun({ text: q.assertion, size: 20 })
+              ]
+            })
+          );
+        }
+        if (q.reason) {
+          children.push(
+            new Paragraph({
+              indent: { left: 300 },
+              spacing: { after: 40 },
+              children: [
+                new TextRun({ text: 'Reason (R): ', bold: true, size: 20 }),
+                new TextRun({ text: q.reason, size: 20 })
+              ]
+            })
+          );
+        }
+      }
+
+      // Options for MCQ & Assertion-Reason
+      if ((q.type === 'mcq' || q.type === 'assertion_reason') && q.options && q.options.length > 0) {
         q.options.forEach((opt) => {
           children.push(
             new Paragraph({
@@ -252,24 +283,82 @@ export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet,
         });
       }
 
-      // Match pairs for Matching questions
+      // Match pairs for Matching questions (Formatted with a clean 2-column table for alignment)
       if (q.type === 'matching' && q.matchPairs && q.matchPairs.length > 0) {
-        q.matchPairs.forEach((pair) => {
+        const matchingTable = new Table({
+          width: { size: 90, type: WidthType.PERCENTAGE },
+          borders: {
+            top: { style: BorderStyle.NONE },
+            bottom: { style: BorderStyle.NONE },
+            left: { style: BorderStyle.NONE },
+            right: { style: BorderStyle.NONE },
+            insideHorizontal: { style: BorderStyle.NONE },
+            insideVertical: { style: BorderStyle.NONE }
+          },
+          rows: q.matchPairs.map((pair) =>
+            new TableRow({
+              children: [
+                new TableCell({
+                  width: { size: 50, type: WidthType.PERCENTAGE },
+                  children: [
+                    new Paragraph({
+                      indent: { left: 300 },
+                      spacing: { after: 30 },
+                      children: [new TextRun({ text: pair.left, size: 20 })]
+                    })
+                  ]
+                }),
+                new TableCell({
+                  width: { size: 50, type: WidthType.PERCENTAGE },
+                  children: [
+                    new Paragraph({
+                      spacing: { after: 30 },
+                      children: [new TextRun({ text: pair.right, size: 20 })]
+                    })
+                  ]
+                })
+              ]
+            })
+          )
+        });
+        children.push(matchingTable);
+      }
+
+      // Case Study passage & sub-questions
+      if (q.type === 'case_study') {
+        if (q.passage) {
           children.push(
             new Paragraph({
-              indent: { left: 400 },
-              spacing: { after: 30 },
+              indent: { left: 300 },
+              spacing: { before: 60, after: 80 },
               children: [
-                new TextRun({ text: `${pair.left.padEnd(30, ' ')} --------> ${pair.right}`, size: 20 })
+                new TextRun({ text: q.passage, italics: true, size: 20, color: '334155' })
               ]
             })
           );
-        });
+        }
+        if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+          q.subQuestions.forEach((sub, sIdx) => {
+            const label = sub.label || `(${String.fromCharCode(105 + sIdx)})`;
+            const subMarks = sub.marks ? ` [${sub.marks}M]` : '';
+            children.push(
+              new Paragraph({
+                indent: { left: 450 },
+                spacing: { after: 40 },
+                children: [
+                  new TextRun({ text: `${label} `, bold: true, size: 20 }),
+                  new TextRun({ text: sub.text || '', size: 20 }),
+                  new TextRun({ text: subMarks, bold: true, italics: true, size: 18 })
+                ]
+              })
+            );
+          });
+        }
       }
 
       // Answer Booklet Space if enabled!
       if (isAnswerBooklet) {
-        const lineCount = q.answerLinesCount || (q.type === 'la' ? 10 : q.type === 'sa' ? 6 : q.type === 'vsa' ? 3 : 1);
+        const lineCount = q.answerLinesCount || (q.type === 'la' ? 10 : q.type === 'case_study' ? 8 : q.type === 'sa' ? 6 : q.type === 'vsa' ? 3 : 1);
         children.push(
           new Paragraph({
             spacing: { before: 60, after: 40 },
@@ -356,7 +445,12 @@ export async function exportPaperToDocx({ paperInfo, questions, isAnswerBooklet,
     ]
   });
 
-  const blob = await Packer.toBlob(doc);
+  return Packer.toBlob(doc);
+}
+
+export async function exportPaperToDocx(params) {
+  const blob = await generateDocxBlob(params);
+  const { paperInfo } = params;
   const fileName = `${(paperInfo.examName || 'Question_Paper').replace(/[^a-zA-Z0-9_-]/g, '_')}_${paperInfo.classLevel || 'Class'}_Set_${paperInfo.set || 'A'}.docx`;
   saveAs(blob, fileName);
 }

@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": "usr-1796237225398-286b",
+      "orgToken": "SCH-DPS-2026-X9A",
+      "orgName": "Delhi Public School (DPS RK Puram)",
+      "role": "teacher",
+      "username": "priyam_maths",
+      "fullName": "Priyam Arora",
+      "passwordHash": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "createdAt": "2026-12-02T18:47:05.398Z"
+    },
+    {
+      "id": "usr-1796237290295-pknv",
+      "orgToken": "SCH-DPS-2026-X9A",
+      "orgName": "Delhi Public School (DPS RK Puram)",
+      "role": "student",
+      "username": "somehit",
+      "fullName": "someshit",
+      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+      "createdAt": "2026-12-02T18:48:10.295Z"
+    }
+  ],
+  "classrooms": [
+    {
+      "id": "cls-1796237253042-vhb5",
+      "code": "CLS-XM3N8K",
+      "orgToken": "SCH-DPS-2026-X9A",
+      "teacherId": "usr-1796237225398-286b",
+      "teacherName": "Priyam Arora",
+      "name": "class 11th b",
+      "subject": "maths",
+      "classLevel": "Class 11",
+      "pendingStudents": [],
+      "acceptedStudents": [
+        {
+          "studentId": "usr-1796237290295-pknv",
+          "username": "somehit",
+          "fullName": "someshit",
+          "requestedAt": "2026-12-02T18:48:22.010Z",
+          "joinedAt": "2026-12-02T18:50:32.312Z"
+        }
+      ],
+      "createdAt": "2026-12-02T18:47:33.042Z"
+    }
+  ],
+  "tests": [],
+  "submissions": []
+}
