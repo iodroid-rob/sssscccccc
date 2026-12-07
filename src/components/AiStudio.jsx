@@ -379,69 +379,66 @@ export default function AiStudio({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-16">
-      {/* AI Hero Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 rounded-2xl p-4 sm:p-6 md:p-8 text-white shadow-lg border border-indigo-900/50">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 border border-amber-400/30">
-              <Zap className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div>
-              <h1 className="text-lg sm:text-2xl font-bold tracking-tight">AI Exam Paper Studio</h1>
-              <p className="text-xs text-indigo-200 mt-0.5">
-                Automatically adapts syllabus for <strong>{paperInfo.classLevel}</strong> across Physics, Chemistry, Math, Science & Humanities.
-              </p>
-            </div>
-          </div>
+      {/* Editorial Page Header */}
+      <div className="border-b border-stone-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
+            Question Paper Studio · {paperInfo.classLevel}
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-3xl font-semibold text-stone-900 tracking-tight mt-0.5">
+            Exam Paper Generator
+          </h1>
+          <p className="text-xs sm:text-sm text-stone-600 mt-1">
+            Configure your blueprint and synthesize syllabus-aligned papers for Physics, Chemistry, Math, Science &amp; Humanities.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/10 border border-white/20 text-amber-300 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              {currentProvider === PROVIDERS.GROQ ? 'Groq LPU' : 'Gemini Flash'}
-            </span>
-            <button
-              type="button"
-              onClick={onOpenKeyModal}
-              className="px-2.5 py-1 text-xs text-slate-300 hover:text-white underline font-medium"
-            >
-              Engine Settings
-            </button>
-          </div>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <span className="px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-stone-200 text-stone-700">
+            Engine: <strong className="text-stone-900">{currentProvider === PROVIDERS.GROQ ? 'Groq' : 'Gemini'}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={onOpenKeyModal}
+            className="px-2.5 py-1 text-xs font-semibold text-stone-700 hover:text-stone-900 underline underline-offset-2"
+          >
+            Settings
+          </button>
         </div>
       </div>
 
-      {/* AI Sub-Section Switcher: Paper Generator vs My Private Books (PDF Library) */}
-      <div className="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+      {/* Sub-Section Switcher */}
+      <div className="bg-stone-200/70 rounded-lg p-1 border border-stone-200 grid grid-cols-1 sm:grid-cols-3 gap-1">
         <button
           type="button"
           onClick={() => setAiSectionTab('generator')}
-          className={`py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
             aiSectionTab === 'generator'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'bg-white text-stone-900 shadow-2xs'
+              : 'text-stone-600 hover:text-stone-900'
           }`}
         >
-          <Sparkles className="w-4 h-4 flex-shrink-0" />
-          <span>AI Paper Generator</span>
+          <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
+          <span>Paper Generator</span>
         </button>
 
         <button
           type="button"
           onClick={() => setAiSectionTab('library')}
-          className={`py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
             aiSectionTab === 'library'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'bg-white text-stone-900 shadow-2xs'
+              : 'text-stone-600 hover:text-stone-900'
           }`}
         >
-          <FolderLock className="w-4 h-4 flex-shrink-0" />
+          <FolderLock className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="truncate">Private PDFs</span>
           {libraryUser ? (
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${aiSectionTab === 'library' ? 'bg-white/20 text-white' : 'bg-indigo-100 text-indigo-700'}`}>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 flex-shrink-0">
               {privateBooks.length}
             </span>
           ) : (
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${aiSectionTab === 'library' ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'}`}>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 flex-shrink-0">
               Login
             </span>
           )}
@@ -453,15 +450,15 @@ export default function AiStudio({
             setSavedPapers(listSavedPapers());
             setAiSectionTab('saved');
           }}
-          className={`py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+          className={`py-2 px-3 rounded-md text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
             aiSectionTab === 'saved'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+              ? 'bg-white text-stone-900 shadow-2xs'
+              : 'text-stone-600 hover:text-stone-900'
           }`}
         >
-          <FolderOpen className="w-4 h-4 flex-shrink-0" />
+          <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" />
           <span className="truncate">Saved &amp; Merge</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${aiSectionTab === 'saved' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}`}>
+          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 flex-shrink-0">
             {savedPapers.length}
           </span>
         </button>
@@ -1188,11 +1185,11 @@ export default function AiStudio({
       </div>
 
       {/* 4. Action Button */}
-      <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 bg-white rounded-xl border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h3 className="font-bold text-sm text-slate-900">Ready to Generate {paperInfo.classLevel} Exam</h3>
-          <p className="text-xs text-slate-500">
-            AI will synthesize all {totalQuestionsCount} questions ({totalAllocatedMarks} Marks) covering {activeBook.subject}.
+          <h3 className="font-semibold text-sm text-stone-900">Ready to compile {paperInfo.classLevel} paper</h3>
+          <p className="text-xs text-stone-500 mt-0.5">
+            {totalQuestionsCount} questions · {totalAllocatedMarks} Marks · {activeBook.subject}
           </p>
         </div>
 
@@ -1200,7 +1197,7 @@ export default function AiStudio({
           type="button"
           disabled={loading || selectedChapterIds.length === 0}
           onClick={handleGeneratePaper}
-          className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-amber-500 via-indigo-600 to-purple-600 hover:from-amber-600 hover:to-purple-700 text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full sm:w-auto px-7 py-3 bg-stone-900 hover:bg-stone-800 text-stone-50 rounded-lg font-semibold text-sm transition flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {loading ? (
             <>
@@ -1209,8 +1206,8 @@ export default function AiStudio({
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>Generate Complete {targetMarks} Marks Exam Paper</span>
+              <Sparkles className="w-4 h-4" />
+              <span>Generate {targetMarks}-Mark Paper</span>
             </>
           )}
         </button>

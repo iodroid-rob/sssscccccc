@@ -168,24 +168,24 @@ export default function TeacherClassroomsView({ org, teacher }) {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-16">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-purple-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Editorial Header */}
+      <div className="border-b border-stone-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
-            {org?.name} • Teacher Classroom Hub
-          </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold mt-0.5">
-            My Classrooms &amp; Student Tests
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
+            {org?.name} · Classrooms
+          </p>
+          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-stone-900 tracking-tight mt-0.5">
+            Classrooms &amp; Student Tests
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            Create unlimited classrooms, approve student join requests, build scheduled MCQ quizzes in one click, and review auto-graded results.
+          <p className="text-xs sm:text-sm text-stone-600 mt-1">
+            Create classrooms, approve student join requests, publish timed quizzes, and export results.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             type="button"
             onClick={() => loadClassrooms()}
-            className="p-2.5 bg-white/10 hover:bg-white/20 rounded-xl border border-white/15 transition"
+            className="p-2.5 bg-white hover:bg-stone-50 text-stone-700 rounded-lg border border-stone-200 transition"
             title="Refresh Classrooms"
           >
             <RefreshCw className="w-4 h-4" />
@@ -193,10 +193,10 @@ export default function TeacherClassroomsView({ org, teacher }) {
           <button
             type="button"
             onClick={() => setShowCreateForm(!showCreateForm)}
-            className="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-400 text-white rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition"
+            className="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-stone-50 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition"
           >
             <Plus className="w-4 h-4" />
-            <span>Create Classroom</span>
+            <span>New Classroom</span>
           </button>
         </div>
       </div>
